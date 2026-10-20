@@ -39,3 +39,24 @@ A loja publicada (Amazonas 6025602) não foi alterada.
 5. **Dados de contato:** o telefone aparece duplicado no rodapé (vem dos dados da loja no painel).
 6. **Pixels de marketing:** revisar se os do Facebook e do TikTok são necessários do jeito que estão.
 7. **Promoção FIRSTGLITCH:** manter ou encerrar o "de/por" permanente. É decisão comercial.
+
+## Publicação (fase 9) e verificação pós-publicação (fase 10)
+
+- **20/10/2026 18:38:58:** `nuvemshop theme publish --theme-id 14700418`, com autorização explícita. O Amazonas (6025602) ficou como tema de reserva. Para voltar: `nuvemshop theme publish --theme-id 6025602`.
+- Antes de publicar: `theme diff` com 0 diferenças entre o GitHub e o rascunho.
+- Varredura na loja publicada (16 páginas × 390 e 1366 px): todas respondem, sem rolagem horizontal, sem imagens quebradas e sem textos de exemplo. Nos primeiros minutos o cache ainda serviu HTML do Amazonas; depois disso, tudo veio do tema novo.
+- Carrinho: adicionar ao carrinho e trocar de tamanho funcionam (preço e Pix atualizam). Os testes geraram alguns carrinhos de visitante e eventos "AddToCart" nos pixels.
+- Lighthouse mobile da loja publicada:
+  - simulado: Performance 49–50, LCP 8,6–8,8 s;
+  - throttling real (devtools): **Performance 77, FCP 1,5 s, LCP 1,6 s**, CLS 0,018, Acessibilidade 100.
+  - A simulação penaliza a cadeia de scripts de terceiros (pixels). No navegador real com 4G lento e CPU 4×, o LCP medido foi 0,8 s.
+- Menus (no painel, salvos pelo dono da loja):
+  - menu principal: Início, Produtos, Parceiros, Quem somos;
+  - menu "Políticas" (`politicas2`): ganhou "Contato" e passou a aparecer no rodapé como "Ajuda" (`templates/layout/footer.json`).
+  - Resultado: o menu cabe no tablet sem setas.
+
+### Pendências restantes
+- Título e descrição para o Google da home (Dados do negócio) e da categoria Mouse Pad: textos prontos, aplicação pelo painel.
+- Catálogo: categorias soltas que aparecem no menu do celular ("COMUM", "COPOS" duplicando "COPOS TÉRMICOS"), nomes, variações e descrições.
+- Página 404 com título vazio e erros de console do anti-spam no Contato: ambos vêm da plataforma.
+- Telefone duplicado no rodapé (dados de contato da loja), política de trocas e promoção FIRSTGLITCH: aguardam decisão.
