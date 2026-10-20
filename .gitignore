@@ -1,13 +1,28 @@
-# Credenciais
+# Credenciais (nunca versionar)
 .env
 .env.*
+.nuvem
+.nuvem.*
 *token*
 *secret*
+*.pem
+*.key
+
+# Sessões de navegador / automação (contêm cookies)
+.browser-profile/
+storage-state*.json
+*.har
+cookies*.json
 
 # Exportações do admin (podem conter dados de clientes)
 exports/
 pedidos*.csv
 clientes*.csv
+backups/
+
+# Saídas temporárias de testes
+test-results/
+playwright-report/
 
 # Python / Node
 __pycache__/
