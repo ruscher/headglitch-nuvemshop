@@ -1,0 +1,20 @@
+# Credenciais
+.env
+.env.*
+*token*
+*secret*
+
+# Exportações do admin (podem conter dados de clientes)
+exports/
+pedidos*.csv
+clientes*.csv
+
+# Python / Node
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# Sistema
+.DS_Store
+*.swp
