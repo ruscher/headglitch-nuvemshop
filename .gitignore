@@ -3,7 +3,9 @@
 .env.*
 .nuvem
 .nuvem.*
-*token*
+*.token
+token*.txt
+token*.json
 *secret*
 *.pem
 *.key
@@ -19,6 +21,12 @@ exports/
 pedidos*.csv
 clientes*.csv
 backups/
+
+# Estado local de sincronização da CLI (muda a cada push)
+tema/manifest.json
+
+# .zip original do kit da marca (o conteúdo extraído é versionado)
+material/*.zip
 
 # Saídas temporárias de testes
 test-results/
