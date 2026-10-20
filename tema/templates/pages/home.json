@@ -1,234 +1,469 @@
 {
   "sections": {
-    "slideshow": {
-      "type": "slideshow",
+    "hero": {
+      "type": "custom",
       "settings": {
-        "autoplay": false
+        "direction": "row",
+        "mobile_direction_enabled": true,
+        "mobile_direction": "column",
+        "alignment": "center",
+        "section_width": "page",
+        "gap": 48,
+        "vertical_padding": 72,
+        "horizontal_padding": 32,
+        "custom_background_color": "#0E0E12",
+        "custom_text_color": "#FFFFFF"
       },
       "blocks": {
-        "slide_1": {
-          "type": "slide",
+        "hero_text": {
+          "type": "group",
           "settings": {
-            "alignment": "center",
-            "gap": 16,
-            "vertical_padding": 32,
-            "horizontal_padding": 32,
-            "text_color": "#FFFF00"
+            "direction": "column",
+            "alignment": "start",
+            "width": "fill",
+            "gap": 24
           },
           "blocks": {
-            "heading": {
-              "type": "heading",
+            "hero_title": {
+              "type": "code",
               "settings": {
-                "title": "t:defaults.slide.heading",
-                "size": "custom",
-                "custom_font_size": 118,
-                "custom_mobile_font_size": 90,
-                "mobile_font_size": true
+                "code": "<p class=\"hg-eyebrow hg-eyebrow--dark\">&gt; feito pela comunidade_</p><h1 class=\"hg-hero-title\">Seu setup tem comunidade.</h1><p class=\"hg-hero-lead\">Mouse pads, camisetas e acessórios do Big Linux, Games no Linux e Bate-Papo Nerd — e dos universos geek que você curte.</p>",
+                "width": "fill"
               }
             },
-            "button": {
-              "type": "button",
+            "hero_buttons": {
+              "type": "group",
               "settings": {
-                "label": "t:defaults.slide.button",
-                "variant": "primary",
-                "size": "big"
+                "direction": "row",
+                "mobile_direction_enabled": true,
+                "mobile_direction": "row",
+                "alignment": "start",
+                "width": "fill",
+                "gap": 12
+              },
+              "blocks": {
+                "btn_best": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Ver mais vendidos",
+                    "link": "/produtos/?sort_by=best-selling",
+                    "variant": "primary",
+                    "size": "big",
+                    "custom_background_color": "#FFFFFF",
+                    "custom_text_color": "#0E0E12"
+                  }
+                },
+                "btn_partners": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Conhecer os parceiros",
+                    "link": "/parceiros/",
+                    "variant": "secondary",
+                    "size": "big",
+                    "custom_background_color_secondary": "#0E0E12",
+                    "custom_text_color_secondary": "#FFFFFF"
+                  }
+                }
+              },
+              "block_order": [
+                "btn_best",
+                "btn_partners"
+              ]
+            },
+            "hero_support": {
+              "type": "code",
+              "settings": {
+                "code": "<p class=\"hg-support\">Sua compra apoia o Big Linux.</p>",
+                "width": "fill"
               }
             }
           },
           "block_order": [
-            "heading",
-            "button"
+            "hero_title",
+            "hero_buttons",
+            "hero_support"
           ]
         },
-        "slide_2": {
-          "type": "slide",
+        "hero_image": {
+          "type": "image",
           "settings": {
-            "alignment": "center",
-            "gap": 16,
-            "vertical_padding": 32,
-            "horizontal_padding": 32,
-            "text_color": "#FFFF00"
+            "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/prev-mouse-pad-90x40cm-416cba021e55cfaa7817509573526520-640-0.webp",
+            "link": "/produtos/mouse-pad-gamer-grande-games-no-linux-3-120x40-90x40-80x40-60x40-e-70x30/",
+            "width": "fill"
+          }
+        }
+      },
+      "block_order": [
+        "hero_text",
+        "hero_image"
+      ]
+    },
+    "trust": {
+      "type": "icon-text",
+      "settings": {
+        "alignment": "left",
+        "section_width": "page",
+        "gap": 24,
+        "vertical_padding": 28,
+        "horizontal_padding": 32,
+        "icon_color": "#3E3F86"
+      },
+      "blocks": {
+        "trust_group": {
+          "type": "icon-text-group",
+          "settings": {
+            "icon_position": "horizontal",
+            "alignment": "left",
+            "mobile_format": "list",
+            "icon_size": 28,
+            "description_size": "paragraph_small",
+            "gap": 16
           },
           "blocks": {
-            "heading": {
-              "type": "heading",
+            "t_ship": {
+              "type": "icon-text-item",
               "settings": {
-                "title": "t:defaults.slide.heading",
-                "size": "custom",
-                "custom_font_size": 118,
-                "custom_mobile_font_size": 90,
-                "mobile_font_size": true
+                "icon_source": "design",
+                "icon": "shipping",
+                "title": "Envio em até 4 dias úteis",
+                "description": "Produção sob demanda"
               }
             },
-            "text": {
-              "type": "text",
+            "t_pix": {
+              "type": "icon-text-item",
               "settings": {
-                "text": "t:defaults.slide.description",
-                "size": "paragraph_big"
+                "icon_source": "design",
+                "icon": "cash",
+                "title": "Desconto no Pix",
+                "description": "Em produtos selecionados"
               }
             },
-            "button": {
-              "type": "button",
+            "t_secure": {
+              "type": "icon-text-item",
               "settings": {
-                "label": "t:defaults.slide.button",
-                "variant": "primary",
-                "size": "big"
+                "icon_source": "design",
+                "icon": "security",
+                "title": "Compra protegida",
+                "description": "Pagamento pelo Nuvem Pago"
+              }
+            },
+            "t_whats": {
+              "type": "icon-text-item",
+              "settings": {
+                "icon_source": "design",
+                "icon": "whatsapp",
+                "title": "Atendimento no WhatsApp",
+                "description": "(21) 97236-5725",
+                "link": "https://wa.me/5521972365725"
               }
             }
           },
           "block_order": [
-            "heading",
-            "text",
-            "button"
+            "t_ship",
+            "t_pix",
+            "t_secure",
+            "t_whats"
           ]
         }
       },
       "block_order": [
-        "slide_1",
-        "slide_2"
+        "trust_group"
       ]
     },
-    "featured_products_1": {
+    "community": {
       "type": "product-list",
       "settings": {
-        "alignment": "center",
+        "alignment": "left",
         "section_width": "page",
-        "gap": 20,
-        "vertical_padding": 64
+        "gap": 32,
+        "vertical_padding": 80,
+        "horizontal_padding": 32
       },
       "blocks": {
-        "header_group": {
+        "community_header": {
           "type": "group",
           "settings": {
             "direction": "row",
-            "alignment": "center",
-            "alignment_vertical": "center"
+            "mobile_direction_enabled": true,
+            "mobile_direction": "column",
+            "alignment": "start",
+            "width": "fill",
+            "gap": 16
           },
           "blocks": {
-            "heading": {
-              "type": "heading",
+            "community_titles": {
+              "type": "code",
               "settings": {
-                "title": "t:defaults.heading",
-                "size": "h5"
+                "code": "<p class=\"hg-eyebrow\">&gt; parceiros oficiais</p><h2 class=\"hg-section-title\">Coleções da comunidade</h2>",
+                "width": "fill"
               }
             },
             "view_all_button": {
               "type": "view-all-button",
               "settings": {
-                "label": "t:defaults.button",
-                "variant": "secondary"
+                "label": "Ver todos os parceiros",
+                "variant": "tertiary",
+                "size": "medium"
               }
             }
           },
           "block_order": [
-            "heading",
+            "community_titles",
             "view_all_button"
           ]
         },
         "products": {
           "type": "products",
           "settings": {
-            "products_source": null,
-            "format": "slider",
+            "products_source": {
+              "kind": "category",
+              "id": "31893033"
+            },
+            "max_products": 8,
+            "format": "grid",
+            "use_different_mobile_format": false,
             "columns": "4",
-            "columns_mobile": "1"
+            "columns_mobile": "2"
           }
         }
       },
       "block_order": [
-        "header_group",
+        "community_header",
         "products"
       ]
     },
-    "banners_grid_3_vertical": {
-      "type": "banners",
+    "franchises": {
+      "type": "featured-categories",
       "settings": {
-        "format": "grid",
-        "columns": "2",
-        "columns_mobile": "1",
+        "orientation": "vertical",
+        "text_alignment": "left",
         "section_width": "page",
-        "banner_aspect_ratio": "original",
-        "gap": 16,
-        "vertical_padding": 0,
-        "horizontal_padding": 0
+        "gap": 32,
+        "vertical_padding": 72,
+        "horizontal_padding": 32,
+        "background_color": "#F5F5F8"
       },
       "blocks": {
-        "banner_1": {
-          "type": "banner",
+        "franchises_title": {
+          "type": "heading",
           "settings": {
-            "text_outside": false,
-            "alignment": "center",
-            "alignment_vertical": "center",
-            "gap": 8,
-            "vertical_padding": 24,
-            "horizontal_padding": 24,
-            "text_color": "#FFFF00"
-          },
-          "blocks": {
-            "heading": {
-              "type": "heading",
-              "settings": {
-                "title": "t:defaults.banner.heading",
-                "size": "h1"
-              }
-            },
-            "button": {
-              "type": "button",
-              "settings": {
-                "label": "t:defaults.banner.button",
-                "variant": "primary",
-                "size": "medium"
-              }
-            }
-          },
-          "block_order": [
-            "heading",
-            "button"
-          ]
+            "title": "Franquias mais procuradas",
+            "size": "h2",
+            "width": "fill"
+          }
         },
-        "banner": {
-          "type": "banner",
+        "franchises_nav": {
+          "type": "category-nav",
+          "static": true,
           "settings": {
-            "text_outside": false,
-            "alignment": "center",
-            "alignment_vertical": "center",
-            "gap": 8,
-            "vertical_padding": 24,
-            "horizontal_padding": 24,
-            "text_color": "#FFFF00"
+            "category_type": "image_thumbnail",
+            "format_image": "square",
+            "image_position": "top",
+            "image_size": 200,
+            "gap": 20,
+            "items_text_alignment": "left",
+            "image_border_color": "transparent",
+            "border_color": "transparent"
           },
           "blocks": {
-            "heading": {
-              "type": "heading",
+            "f_onepiece": {
+              "type": "category-item",
               "settings": {
-                "title": "t:defaults.banner.heading",
-                "size": "h1"
+                "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/fda052d3d2705193ddb00b2a68cc8320-7ef08449069a336fbd17455037744126-640-0.webp",
+                "text": "One Piece",
+                "link": "/mousepad/one-piece/"
               }
             },
-            "button": {
-              "type": "button",
+            "f_valorant": {
+              "type": "category-item",
               "settings": {
-                "label": "t:defaults.banner.button",
-                "variant": "primary",
-                "size": "medium"
+                "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/d6c8cbb1ce72cb9236d074027ebc040a-de29f8c01d6217f4fa17455025095798-640-0.webp",
+                "text": "Valorant",
+                "link": "/mousepad/valorant/"
+              }
+            },
+            "f_starwars": {
+              "type": "category-item",
+              "settings": {
+                "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/9af1ff3059e141a6dc871995ac4843a8-16f5c2b278de4830a117455036671785-640-0.webp",
+                "text": "Star Wars",
+                "link": "/mousepad/star-wars/"
+              }
+            },
+            "f_divertidamente": {
+              "type": "category-item",
+              "settings": {
+                "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/fe21f2739bfe70c80ce8b5c696adaf11-ca7e48dc8c510119b017455014498491-640-0.webp",
+                "text": "Divertidamente",
+                "link": "/mousepad/divertidamente/"
+              }
+            },
+            "f_all": {
+              "type": "category-item",
+              "settings": {
+                "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/da2661b70604229b91305b1fbd95f22d-f781809f93d297368017455011342051-640-0.webp",
+                "text": "Todas as franquias →",
+                "link": "/mousepad/"
               }
             }
           },
           "block_order": [
-            "heading",
-            "button"
+            "f_onepiece",
+            "f_valorant",
+            "f_starwars",
+            "f_divertidamente",
+            "f_all"
           ]
         }
       },
       "block_order": [
-        "banner_1",
-        "banner"
+        "franchises_title",
+        "franchises_nav"
+      ]
+    },
+    "new_arrivals": {
+      "type": "product-list",
+      "settings": {
+        "alignment": "left",
+        "section_width": "page",
+        "gap": 32,
+        "vertical_padding": 80,
+        "horizontal_padding": 32
+      },
+      "blocks": {
+        "new_titles": {
+          "type": "code",
+          "settings": {
+            "code": "<p class=\"hg-eyebrow\">&gt; acabou de chegar</p><h2 class=\"hg-section-title\">Lançamentos</h2>",
+            "width": "fill"
+          }
+        },
+        "products": {
+          "type": "products",
+          "settings": {
+            "products_source": {
+              "kind": "collection",
+              "id": "new"
+            },
+            "max_products": 8,
+            "format": "grid",
+            "use_different_mobile_format": false,
+            "columns": "4",
+            "columns_mobile": "2"
+          }
+        }
+      },
+      "block_order": [
+        "new_titles",
+        "products"
+      ]
+    },
+    "product_types": {
+      "type": "featured-categories",
+      "settings": {
+        "orientation": "vertical",
+        "text_alignment": "left",
+        "section_width": "full",
+        "gap": 32,
+        "vertical_padding": 80,
+        "horizontal_padding": 32,
+        "background_color": "#0E0E12"
+      },
+      "blocks": {
+        "types_title": {
+          "type": "heading",
+          "settings": {
+            "title": "Compre por produto",
+            "size": "h2",
+            "width": "fill"
+          }
+        },
+        "types_nav": {
+          "type": "category-nav",
+          "static": true,
+          "settings": {
+            "category_type": "image_thumbnail",
+            "format_image": "square",
+            "image_position": "top",
+            "image_size": 180,
+            "gap": 20,
+            "items_text_alignment": "left",
+            "text_color": "#FFFFFF",
+            "image_border_color": "transparent",
+            "border_color": "transparent"
+          },
+          "blocks": {
+            "c_mousepad": {
+              "type": "category-item",
+              "settings": {
+                "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/arte-geral-53e7abbc0d35f6242f17509573529556-640-0.webp",
+                "text": "Mouse pads",
+                "link": "/mousepad/"
+              }
+            },
+            "c_camisas": {
+              "type": "category-item",
+              "settings": {
+                "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/bigsimple2-70bfefbd2d4dec622217621784122986-640-0.webp",
+                "text": "Camisetas",
+                "link": "/camisas/"
+              }
+            },
+            "c_quadros": {
+              "type": "category-item",
+              "settings": {
+                "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/prev-qd-1fd28869d4733eec4017471503526496-640-0.webp",
+                "text": "Quadros de acrílico",
+                "link": "/quadros-de-acrilico/"
+              }
+            },
+            "c_copos": {
+              "type": "category-item",
+              "settings": {
+                "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/mod-1-c7ec563efef18f9b7717502577045239-640-0.webp",
+                "text": "Copos térmicos",
+                "link": "/copos-termicos/"
+              }
+            },
+            "c_luminarias": {
+              "type": "category-item",
+              "settings": {
+                "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/luminaria-b0bf9b60bd1127f1e417506934407993-640-0.webp",
+                "text": "Luminárias LED",
+                "link": "/luminaria-acrilico/"
+              }
+            },
+            "c_adesivos": {
+              "type": "category-item",
+              "settings": {
+                "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/11fefba9-0192-48b5-b21c-03c17de1d084-92d85f61442045236517506837552987-640-0.webp",
+                "text": "Adesivos",
+                "link": "/adesivos/"
+              }
+            }
+          },
+          "block_order": [
+            "c_mousepad",
+            "c_camisas",
+            "c_quadros",
+            "c_copos",
+            "c_luminarias",
+            "c_adesivos"
+          ]
+        }
+      },
+      "block_order": [
+        "types_title",
+        "types_nav"
       ]
     }
   },
   "order": [
-    "slideshow",
-    "featured_products_1",
-    "banners_grid_3_vertical"
+    "hero",
+    "trust",
+    "community",
+    "franchises",
+    "new_arrivals",
+    "product_types"
   ]
 }

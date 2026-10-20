@@ -5,97 +5,85 @@
     "navigation_bar": {
       "type": "navigation-bar",
       "settings": {
+        "mobile_placement": "header",
         "section_width": "full",
+        "item_gap": 32,
+        "vertical_padding": 8,
         "horizontal_padding": 32,
-        "background_color": "#000000"
+        "background_color": "#1B1B24",
+        "text_color": "#D8D8E2"
       },
       "blocks": {
-        "nav_icon_text": {
-          "type": "nav-icon-text-group",
-          "settings": {
-            "alignment": "center",
-            "gap": 24
-          },
+        "announcements": {
+          "type": "nav-announcements",
+          "settings": { "alignment": "center", "gap": 16 },
           "blocks": {
-            "item_1": {
-              "type": "nav-icon-text-item",
-              "settings": {
-                "icon_source": "design",
-                "icon": "shipping",
-                "description": "t:defaults.text"
-              }
-            },
-            "item_2": {
-              "type": "nav-icon-text-item",
-              "settings": {
-                "icon_source": "design",
-                "icon": "card",
-                "description": "t:defaults.text"
-              }
-            }
+            "a_ship": { "type": "announcement", "settings": { "text": "Envio em até 4 dias úteis" } },
+            "a_pix": { "type": "announcement", "settings": { "text": "Desconto no Pix em produtos selecionados" } },
+            "a_biglinux": { "type": "announcement", "settings": { "text": "Sua compra apoia o Big Linux", "link": "/parceiros/big-linux4/" } }
           },
-          "block_order": [
-            "item_1",
-            "item_2"
-          ]
+          "block_order": ["a_ship", "a_pix", "a_biglinux"]
         }
       },
-      "block_order": [
-        "nav_icon_text"
-      ]
+      "block_order": ["announcements"]
     },
     "header": {
       "type": "header",
       "settings": {
-        "logo_position_desktop": "center",
-        "section_width": "full",
-        "vertical_padding": 12,
-        "horizontal_padding": 40,
+        "logo_position_desktop": "left",
+        "use_different_mobile_position": true,
+        "logo_position_mobile": "left",
+        "nav_position_desktop": "below_logo",
+        "section_width": "page",
+        "vertical_padding": 14,
+        "horizontal_padding": 32,
         "use_different_mobile_padding": true,
-        "vertical_padding_mobile": 16,
-        "horizontal_padding_mobile": 28,
-        "background_color": "#FFFFFF",
-        "text_color": "#000000"
+        "vertical_padding_mobile": 10,
+        "horizontal_padding_mobile": 16,
+        "head_fix_desktop": true,
+        "background_color": "#0E0E12",
+        "text_color": "#FFFFFF"
       },
       "blocks": {
         "logo": {
           "type": "header-logo",
-          "settings": {
-            "height": 42,
-            "use_different_mobile_height": false
-          }
+          "settings": { "height": 44, "use_different_mobile_height": true, "height_mobile": 34 }
         },
         "utilities": {
           "type": "header-utilities",
           "settings": {
             "format": "icons",
-            "search_type": "icon",
+            "search_type": "expanded",
+            "use_different_mobile_search": true,
+            "search_type_mobile": "icon",
             "cart_icon": "bag",
-            "show_languages_header": false
+            "icon_size": 22,
+            "items_gap": 16,
+            "show_account_mobile": false,
+            "show_languages_header": false,
+            "icon_foreground_color": "#FFFFFF"
           }
         },
         "navigation": {
           "type": "header-navigation",
           "settings": {
-            "nav_uppercase": true,
+            "nav_type_desktop": "standard",
+            "nav_uppercase": false,
             "show_categories_link": false,
-            "show_mobile_categories": false,
+            "show_mobile_categories": true,
             "nav_alignment_desktop": "center",
-            "vertical_padding": 14,
-            "nav_divider_color": "transparent",
+            "vertical_padding": 12,
+            "items_gap": 28,
+            "background_color": "#0E0E12",
+            "foreground_color": "#E4E4EC",
+            "nav_divider_color": "#23232D",
+            "show_featured_link": false,
             "show_secondary_menu": false
           }
         }
       },
-      "block_order": [
-        "logo",
-        "utilities",
-        "navigation"
-      ]
+      "block_order": ["logo", "utilities", "navigation"]
     }
   },
-  "order": [
-    "navigation_bar",
-    "header"
-  ]
+  "order": ["navigation_bar", "header"]
 }
