@@ -26,11 +26,27 @@
         },
         "menu_1": {
           "type": "footer-menu",
-          "settings": { "title": "Navegação", "menu": "navigation" }
+          "settings": {
+            "title": "Comprar",
+            "menu": "navigation"
+          }
+        },
+        "menu_2": {
+          "type": "footer-menu",
+          "settings": {
+            "title": "Ajuda",
+            "menu": "politicas2"
+          }
         }
       },
-      "block_order": ["institutional", "menu_1"]
+      "block_order": [
+        "institutional",
+        "menu_1",
+        "menu_2"
+      ]
     }
   },
-  "order": ["footer"]
+  "order": [
+    "footer"
+  ]
 }
