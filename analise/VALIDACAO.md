@@ -56,7 +56,9 @@ A loja publicada (Amazonas 6025602) não foi alterada.
   - Resultado: o menu cabe no tablet sem setas.
 
 ### Pendências restantes
-- Título e descrição para o Google da home (Dados do negócio) e da categoria Mouse Pad: textos prontos, aplicação pelo painel.
+- ~~Título e descrição para o Google~~ ✅ aplicados em 20/10/2026, a pedido do dono da loja:
+  - home: descrição em Dados do negócio, com o uso no SEO ativado; o título passou a ser "HeadGlitch";
+  - categoria Mouse Pad: título e descrição corrigidos, URL `mousepad` mantida.
 - Catálogo: categorias soltas que aparecem no menu do celular ("COMUM", "COPOS" duplicando "COPOS TÉRMICOS"), nomes, variações e descrições.
 - Página 404 com título vazio e erros de console do anti-spam no Contato: ambos vêm da plataforma.
 - Telefone duplicado no rodapé (dados de contato da loja), política de trocas e promoção FIRSTGLITCH: aguardam decisão.
