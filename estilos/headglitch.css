@@ -1,0 +1,140 @@
+/*
+ * HeadGlitch Premium — CSS da marca.
+ * Fonte da verdade: este arquivo. O scripts/aplicar-tema.py o copia para
+ * tema/config/settings_data.json (campo css_code), único caminho aceito sem fork.
+ */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+  --hg-ink: #0E0E12;
+  --hg-ink-2: #1B1B24;
+  --hg-mist: #F5F5F8;
+  --hg-line: #E7E7EE;
+  --hg-muted: #5B5B67;
+  --hg-indigo: #6061A8;
+  --hg-indigo-dark: #3E3F86;
+  --hg-indigo-ink: #4B4D99;
+  --hg-indigo-light: #B7B8EC;
+  --hg-coral: #D66F71;
+}
+
+/* Rótulo estilo terminal ("> parceiros oficiais") */
+.hg-eyebrow {
+  margin: 0 0 10px;
+  font-family: 'VT323', ui-monospace, monospace;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--hg-indigo-ink);
+}
+.hg-eyebrow--dark { color: var(--hg-indigo-light); }
+
+/* Faixa principal da home */
+.hg-hero-title {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(44px, 5.6vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  /* Assinatura glitch: deslocamento RGB do logo (índigo + coral) */
+  text-shadow: -2px 0 rgba(96, 97, 168, 0.95), 2px 0 rgba(214, 111, 113, 0.95);
+}
+.hg-hero-lead {
+  margin: 20px 0 0;
+  max-width: 34em;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #C9C9D3;
+}
+#ns-section-hero img {
+  border-radius: 20px;
+  background: #FFFFFF;
+}
+/* No celular a foto ficaria abaixo do texto e viraria o LCP (carregada por JS);
+   os produtos aparecem logo na seção seguinte. */
+@media (max-width: 767px) {
+  #ns-section-hero [data-block-type="image"],
+  #ns-section-hero .image-block { display: none; }
+}
+.hg-support {
+  margin: 0;
+  font-size: 14px;
+  color: #A3A3B1;
+}
+
+/* Títulos de seção */
+.hg-section-title {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--hg-ink);
+}
+.hg-section-title--dark { color: #FFFFFF; }
+
+/* Busca escura no cabeçalho */
+/* !important: a regra da plataforma vem de folha externa e tem prioridade */
+header input.search-input.form-control {
+  background: #17171E !important;
+  border: 1px solid #34343F !important;
+  border-radius: 999px !important;
+  color: #FFFFFF !important;
+  padding-left: 18px;
+}
+header input.search-input.form-control::placeholder { color: #A3A3B1 !important; opacity: 1; }
+header .search-submit-btn { color: #D8D8E2; }
+
+/* Seções de categorias (o título vem do bloco nativo; o rótulo terminal, daqui) */
+#ns-section-franchises :is(h2, .h2),
+#ns-section-product_types :is(h2, .h2) {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+#ns-section-franchises :is(h2, .h2)::before,
+#ns-section-product_types :is(h2, .h2)::before {
+  display: block;
+  margin-bottom: 10px;
+  font-family: 'VT323', ui-monospace, monospace;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--hg-indigo-ink);
+}
+#ns-section-franchises :is(h2, .h2)::before { content: '> universos geek'; }
+#ns-section-product_types :is(h2, .h2)::before { content: '> monte seu setup'; color: var(--hg-indigo-light); }
+#ns-section-product_types :is(h2, .h2) { color: #FFFFFF; }
+
+.category-item-image {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.category-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.category-item-text {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* Acessibilidade */
+:focus-visible {
+  outline: 2px solid var(--hg-indigo);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Aplica a identidade HeadGlitch Premium em tema/config/settings_data.json.
+
+Altera só valores de configuração (o que o lojista escolheria no editor) e o
+campo css_code, que recebe o conteúdo de estilos/headglitch.css. Nenhum desses
+arquivos exige fork do tema.
+
+Uso: python3 scripts/aplicar-tema.py   (depois: cd tema && nuvemshop theme check)
+"""
+import json
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+DADOS = RAIZ / 'tema' / 'config' / 'settings_data.json'
+CSS = RAIZ / 'estilos' / 'headglitch.css'
+
+AJUSTES = {
+    # Cores
+    'background_color': '#FFFFFF',
+    'text_color': '#15151B',
+    'accent_color': '#3E3F86',
+    'header_background_color': '#0E0E12',
+    'header_foreground_color': '#FFFFFF',
+    'featured_link_color': '#D66F71',
+    'footer_background_color': '#0E0E12',
+    'footer_foreground_color': '#C9C9D3',
+    'stock_foreground_color': '#9E3B3F',
+    # Tipografia
+    'font_headings': '"Space Grotesk", sans-serif',
+    'headings_bold': True,
+    'font_rest': '"Inter", sans-serif',
+    'font_rest_size': 13,
+    'font_base_size': 15,
+    # Botões
+    'button_primary_background_color': '#0E0E12',
+    'button_primary_foreground_color': '#FFFFFF',
+    'button_primary_style': 'filled',
+    'button_primary_border_radius': 40,
+    'button_secondary_background_color': '#FFFFFF',
+    'button_secondary_foreground_color': '#0E0E12',
+    'button_secondary_style': 'outline',
+    'button_secondary_border_radius': 40,
+    'button_tertiary_foreground_color': '#3E3F86',
+    'button_tertiary_style': 'underlined',
+    # Selos: desconto em coral, frete em índigo
+    'label_background_color': '#FBE9E9',
+    'label_foreground_color': '#9E3B3F',
+    'label_border_radius': 20,
+    'label_shipping_background_color': '#F0F0F8',
+    'label_shipping_foreground_color': '#2F3070',
+    'label_shipping_border_radius': 20,
+    # Layout e cards
+    'page_width': 1280,
+    'product_aspect_ratio': 'square',
+    'product_item_slider': False,
+    'promotion_labels_position': 'over',
+    'labels_on_image_position': 'top',
+    # Página de produto: sem escassez artificial nem SKU na vitrine
+    'last_product': False,
+    'last_product_category': False,
+    'product_sku': False,
+    'product_stock': False,
+    'compare_price_saved_money': True,
+    'payment_discount_price': True,
+    'product_detail_installments': True,
+    'shipping_calculator_product_page': True,
+    # Aba do navegador sem mensagem chamativa
+    'inactive_tab_message': False,
+}
+
+
+def main():
+    dados = json.loads(DADOS.read_text(encoding='utf-8'))
+    ajustes = dados['settings']
+    ajustes.update(AJUSTES)
+    ajustes['css_code'] = CSS.read_text(encoding='utf-8')
+    DADOS.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(f'{len(AJUSTES)} ajustes + css_code ({len(ajustes["css_code"])} caracteres) aplicados em {DADOS.relative_to(RAIZ)}')
+
+
+if __name__ == '__main__':
+    main()

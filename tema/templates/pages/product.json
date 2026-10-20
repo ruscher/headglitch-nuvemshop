@@ -40,26 +40,39 @@
                 "gap": 24
               },
               "blocks": {
-                "icon_returns": {
+                "icon_shipping": {
                   "type": "icon-text-item",
                   "settings": {
-                    "icon": "returns",
-                    "title": "t:defaults.heading",
-                    "description": "t:defaults.text"
+                    "icon_source": "design",
+                    "icon": "shipping",
+                    "title": "Envio em até 4 dias úteis",
+                    "description": "Produzido sob demanda"
                   }
                 },
                 "icon_security": {
                   "type": "icon-text-item",
                   "settings": {
+                    "icon_source": "design",
                     "icon": "security",
-                    "title": "t:defaults.heading",
-                    "description": "t:defaults.text"
+                    "title": "Compra protegida",
+                    "description": "Pagamento pelo Nuvem Pago"
+                  }
+                },
+                "icon_returns": {
+                  "type": "icon-text-item",
+                  "settings": {
+                    "icon_source": "design",
+                    "icon": "whatsapp",
+                    "title": "Trocas pelo WhatsApp",
+                    "description": "(21) 97236-5725",
+                    "link": "https://wa.me/5521972365725"
                   }
                 }
               },
               "block_order": [
-                "icon_returns",
-                "icon_security"
+                "icon_shipping",
+                "icon_security",
+                "icon_returns"
               ]
             }
           },
@@ -98,7 +111,7 @@
         "complementary_heading": {
           "type": "heading",
           "settings": {
-            "title": "t:defaults.heading",
+            "title": "Combina com",
             "size": "h2"
           }
         },
@@ -128,7 +141,7 @@
         "alternative_heading": {
           "type": "heading",
           "settings": {
-            "title": "t:defaults.heading",
+            "title": "Você também pode gostar",
             "size": "h2"
           }
         },
