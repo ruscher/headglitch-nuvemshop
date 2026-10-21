@@ -73,6 +73,10 @@
     --main-foreground: var(--hg-text);
     --accent-color: var(--hg-accent);
     --stock-color: var(--hg-sale-fg);
+    /* Alertas: os tons do tema não passavam no contraste AA sobre branco */
+    --danger: light-dark(#B4383C, #F0928F);
+    --success: light-dark(#1F7A55, #5FD3A2);
+    --warning: light-dark(#93560F, #F0B061);
     --button-primary-background: var(--hg-cta-bg);
     --button-primary-background-color: var(--hg-cta-bg);
     --button-primary-color: var(--hg-cta-fg);
@@ -284,6 +288,11 @@ header .search-submit-btn { color: #D8D8E2; }
   .product-item-name { font-size: 13px; }
   .product-item-price { font-size: 17px; }
   .product-item :is(.js-addtocart, .js-quickshop-modal-open).btn { height: 40px !important; font-size: 13px; }
+}
+
+/* Tablet: a grade com filtro lateral fica em 3 colunas (em 4, o nome do produto vira duas palavras) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .js-product-table.grid-md-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* ===== Página de produto ===== */

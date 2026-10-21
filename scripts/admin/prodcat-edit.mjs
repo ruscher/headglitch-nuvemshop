@@ -6,9 +6,9 @@ const b = await chromium.connectOverCDP('http://127.0.0.1:9333');
 const p = b.contexts()[0].pages()[0];
 await p.goto(`https://headglitch.lojavirtualnuvem.com.br/admin/products/${id}`, { waitUntil: 'domcontentloaded' });
 await p.waitForTimeout(8000);
-const chips = async () => p.evaluate(() => { const ed = [...document.querySelectorAll('button')].find(e => e.textContent.trim() === 'Editar' && /Categorias/.test(e.parentElement.parentElement.innerText)); let c = ed; for (let i = 0; i < 4; i++) c = c.parentElement; return c.innerText.split('\n').filter(l => l.trim() && l.trim() !== 'Categorias' && l.trim() !== 'Editar'); });
+const chips = async () => p.evaluate(() => { const ed = [...document.querySelectorAll('button')].find(e => /^(Editar|Adicionar)$/.test(e.textContent.trim()) && /^Categorias/.test(((e.parentElement || {}).parentElement || {}).innerText || '')); let c = ed; for (let i = 0; i < 4; i++) c = c.parentElement; return c.innerText.split('\n').filter(l => l.trim() && !['Categorias', 'Editar', 'Adicionar', 'Para facilitar a busca dos clientes, organize seus produtos.'].includes(l.trim())); });
 console.log('antes:', JSON.stringify(await chips()));
-await p.evaluate(() => { const ed = [...document.querySelectorAll('button')].find(e => e.textContent.trim() === 'Editar' && /Categorias/.test(e.parentElement.parentElement.innerText)); ed.setAttribute('data-hg-cat', '1'); ed.scrollIntoView({ block: 'center' }); });
+await p.evaluate(() => { const ed = [...document.querySelectorAll('button')].find(e => /^(Editar|Adicionar)$/.test(e.textContent.trim()) && /^Categorias/.test(((e.parentElement || {}).parentElement || {}).innerText || '')); ed.setAttribute('data-hg-cat', '1'); ed.scrollIntoView({ block: 'center' }); });
 await p.locator('[data-hg-cat="1"]').click();
 await p.waitForTimeout(2500);
 for (const op of ops) {
