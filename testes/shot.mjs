@@ -14,6 +14,7 @@ if (acao === 'mega') { await p.locator('.js-nav-desktop-list > .nav-main-item > 
 if (acao === 'menu') { await p.locator('[data-target="#nav-hamburger"]').first().click(); await p.waitForTimeout(700); const b2 = p.locator('#nav-hamburger .nav-list > .item-with-subitems > button').filter({ hasText: /Produtos/ }).first(); await b2.click(); await p.waitForTimeout(800); }
 if (acao === 'menuraiz') { await p.locator('[data-target="#nav-hamburger"]').first().click(); await p.waitForTimeout(900); }
 if (acao === 'tema') { await p.locator('[data-hg-theme-btn]').click(); await p.waitForTimeout(500); }
+if (process.env.ACEITAR === '1') { const e = p.locator('.js-notification-cookie-private').getByText('Entendi'); if (await e.isVisible().catch(() => false)) { await e.click(); await p.waitForTimeout(400); } }
 if (acao && acao.startsWith('scroll')) { await p.evaluate(y => window.scrollTo(0, y), +acao.slice(6)); await p.waitForTimeout(700); }
 if (acao === 'hovercard') { await p.evaluate(() => window.scrollTo(0, 420)); await p.waitForTimeout(500); await p.locator('.product-item').nth(1).hover(); await p.waitForTimeout(800); }
 await p.screenshot({ path: out });
