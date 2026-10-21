@@ -48,16 +48,19 @@ const go = (p, u) => p.goto('https://headglitch.com.br' + u, { waitUntil: 'netwo
   await p.keyboard.press('Escape'); await p.waitForTimeout(400);
   ok(await visivel() === 'hidden', 'Esc fecha o mega menu', await visivel());
   ok(await p.evaluate(() => document.activeElement === document.querySelector('.hg-has-mega > a')), 'foco volta para "Produtos"');
-  const hrefs = await p.evaluate(() => [...new Set([...document.querySelectorAll('.hg-mega a, .hg-mnav a')].map(a => a.getAttribute('href')))]);
+  const hrefs = await p.evaluate(() => [...new Set([...document.querySelectorAll('.hg-mega a, .hg-mnav a, .hg-universos a, .hg-hero a, .hg-manifesto a')].map(a => a.getAttribute('href')).filter(h => h && !h.startsWith('#')))]);
+
   const ruins = [];
   for (const h of hrefs) { const r = await p.request.get('https://headglitch.com.br' + h, { maxRedirects: 0 }).catch(() => null); if (!r || r.status() !== 200) ruins.push(h + ' ' + (r && r.status())); }
-  ok(ruins.length === 0, `todos os ${hrefs.length} links do menu respondem 200`, ruins.join(', '));
+  ok(ruins.length === 0, `todos os ${hrefs.length} links do menu, hero, universos e manifesto respondem 200`, ruins.join(', '));
   await link.hover(); await p.waitForTimeout(500);
   await p.locator('.hg-mega a', { hasText: 'Naruto' }).click(); await p.waitForLoadState('domcontentloaded');
   ok(/\/mousepad\/naruto\/$/.test(p.url()), 'clique em link do mega menu navega', p.url());
 
-  // 3. Busca
+  // 3. Home (universos) e busca
   await go(p, '/');
+  ok(await p.locator('#universos .hg-uni').count() === 4, 'seção Universos com 4 universos');
+  ok(await p.locator('.hg-hero__slogan').isVisible() && await p.locator('h1.hg-hero__title').count() === 1, 'hero com slogan e um único h1');
   const busca = p.locator('header input.search-input').first();
   await busca.click(); await busca.pressSequentially('naruto', { delay: 80 }); await p.waitForTimeout(3000);
   ok(await p.locator('.js-search-form-suggestions a, .search-suggestions a').count() > 0, 'busca mostra sugestões');
@@ -70,6 +73,13 @@ const go = (p, u) => p.goto('https://headglitch.com.br' + u, { waitUntil: 'netwo
   const filtro = p.locator('label.js-filter-checkbox:visible').filter({ hasText: /120.40/ }).first();
   if (await filtro.count()) { await filtro.click(); await p.waitForTimeout(3000); ok(/120/.test(decodeURIComponent(p.url())) || await p.locator('.product-item').count() !== n0, 'filtro de tamanho aplica', p.url()); }
   else ok(false, 'filtro de tamanho encontrado');
+
+  // 4b. Variações pelo teclado na página de produto
+  await go(p, '/produtos/mouse-pad-gamer-grande-big-linux-1-90x40-80x40-60x40-70x30-e-45x40/');
+  const varTeclado = p.locator('.js-product-form .js-variant-button:not(.btn-variant-no-stock)').nth(1);
+  ok(await varTeclado.getAttribute('role') === 'button' && await varTeclado.getAttribute('tabindex') === '0', 'variações são botões focáveis');
+  await varTeclado.focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(800);
+  ok(await varTeclado.evaluate(e => e.classList.contains('selected')) && await varTeclado.getAttribute('aria-pressed') === 'true', 'Enter seleciona a variação e atualiza aria-pressed');
 
   // 5. Quickshop: variação + adicionar ao carrinho
   await go(p, '/mousepad/big-linux/');
@@ -110,6 +120,20 @@ await p.evaluate(() => document.querySelectorAll('.hg-mnav details').forEach(d =
   ok(!(await p.locator('#nav-hamburger').evaluate(e => e.classList.contains('modal-show') || e.classList.contains('modal-visible'))), 'menu lateral fecha');
   const chips = await p.evaluate(() => [...document.querySelectorAll('.hg-chips a')].map(a => a.textContent));
   ok(chips.length >= 8, 'atalhos de categoria no celular', chips.join(' · '));
+
+  // 7. Barra de compra fixa no produto (celular)
+  await go(p, '/produtos/mouse-pad-gamer-grande-big-linux-1-90x40-80x40-60x40-70x30-e-45x40/');
+  ok(await p.locator('.hg-buybar').isHidden(), 'barra de compra oculta enquanto o botão real está visível ou abaixo');
+  await p.evaluate(() => { const b = document.querySelector('.js-product-form [data-store="product-buy-button"]'); scrollTo(0, b.getBoundingClientRect().bottom + scrollY + 400); });
+  await p.waitForTimeout(600);
+  ok(await p.locator('.hg-buybar').isVisible(), 'barra de compra aparece depois que o botão sai da tela');
+  const aviso = p.locator('.js-notification-cookie-private').getByText('Entendi');
+  ok(await aviso.isVisible().catch(() => false), 'aviso de cookies (LGPD) fica acima da barra de compra');
+  if (await aviso.isVisible().catch(() => false)) { await aviso.tap(); await p.waitForTimeout(500); }
+  const q0 = +(await p.evaluate(() => document.querySelector('.js-cart-widget-amount').textContent.trim() || 0));
+  await p.locator('.hg-buybar__btn').tap(); await p.waitForTimeout(3500);
+  const q1 = +(await p.evaluate(() => document.querySelector('.js-cart-widget-amount').textContent.trim() || 0));
+  ok(q1 > q0, 'barra de compra adiciona ao carrinho pelo botão real', `${q0} → ${q1}`);
   await c.close();
 }
 console.log(falhas ? `\n${falhas} FALHA(S)` : '\nTODOS OK');
