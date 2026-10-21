@@ -120,31 +120,9 @@
                 "title": "Campanha BigLinux · 15% OFF na coleção",
                 "url": "/parceiros/big-linux4/"
               }
-            },
-            "banner_mousepads": {
-              "type": "navigation-banner",
-              "settings": {
-                "menu_item": "Mouse Pads",
-                "show_on_mobile": true,
-                "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/prev-mouse-pad-90x40cm-416cba021e55cfaa7817509573526520-640-0.webp",
-                "title": "Mouse pads speed · 6 tamanhos",
-                "url": "/mousepad/"
-              }
-            },
-            "banner_camisetas": {
-              "type": "navigation-banner",
-              "settings": {
-                "menu_item": "Camisetas",
-                "show_on_mobile": true,
-                "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/5-caras-jogando-junto-2-3d69490fde6fb1531a17509456582752-640-0.webp",
-                "title": "Oversized Games no Linux",
-                "url": "/parceiros/games-no-linux/"
-              }
             }
           },
           "block_order": [
-            "banner_mousepads",
-            "banner_camisetas",
             "banner_parceiros"
           ]
         }
