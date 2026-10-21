@@ -1,0 +1,48 @@
+{
+  "_leia": "Fonte única das categorias do menu (nucleo.js) e da seção Universos da home. Só categorias que existem na loja; o teste funcional confere se todos os links respondem 200.",
+  "tipos": [
+    ["Mouse pads", "/mousepad/", "pad", "Speed, do 45×40 ao 120×40 cm"],
+    ["Camisetas", "/camisas/", "shirt", "Oversized e t-shirt"],
+    ["Quadros de acrílico", "/quadros-de-acrilico/", "frame"],
+    ["Luminárias de acrílico", "/luminaria-acrilico/", "lamp"],
+    ["Copos térmicos", "/copos-termicos/", "cup"],
+    ["Almofadas", "/almofadas/", "pillow"],
+    ["Adesivos", "/adesivos/", "sticker"]
+  ],
+  "universos": [
+    {
+      "id": "anime", "titulo": "Anime", "rotulo": "animes",
+      "imagem": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/fda052d3d2705193ddb00b2a68cc8320-7ef08449069a336fbd17455037744126-640-0.webp",
+      "alt": "Mouse pad de One Piece sobre a mesa com teclado e mouse",
+      "links": [["One Piece", "/mousepad/one-piece/"], ["Demon Slayer", "/mousepad/demon-slayer/"], ["Naruto", "/mousepad/naruto/"], ["Dragon Ball", "/mousepad/dragon-ball/"], ["Dandadan", "/mousepad/dandandan/"], ["Spy x Family", "/mousepad/spy-x-family/"], ["Solo Leveling", "/mousepad/solo-leveling/"], ["Jujutsu Kaisen", "/mousepad/jujutsu-kaisen/"]],
+      "mais": ["Todos os mouse pads", "/mousepad/"]
+    },
+    {
+      "id": "games", "titulo": "Games", "rotulo": "games",
+      "imagem": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/d6c8cbb1ce72cb9236d074027ebc040a-de29f8c01d6217f4fa17455025095798-640-0.webp",
+      "alt": "Mouse pad de Valorant sobre a mesa com teclado e mouse",
+      "links": [["League of Legends", "/mousepad/league-of-legends/"], ["Valorant", "/mousepad/valorant/"], ["World of Warcraft", "/mousepad/world-of-warcraft/"], ["CS:GO", "/mousepad/csgo/"], ["GTA", "/mousepad/gta/"], ["Minecraft", "/mousepad/minecraft/"], ["Street Fighter", "/mousepad/street-fighter/"]],
+      "mais": ["Todos os mouse pads", "/mousepad/"]
+    },
+    {
+      "id": "filmes", "titulo": "Filmes e séries", "rotulo": "filmes & séries",
+      "imagem": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/9af1ff3059e141a6dc871995ac4843a8-16f5c2b278de4830a117455036671785-640-0.webp",
+      "alt": "Mouse pad de Star Wars sobre a mesa com teclado e mouse",
+      "links": [["Arcane", "/mousepad/arcane/"], ["Harry Potter", "/mousepad/harry-potter/"], ["Star Wars", "/mousepad/star-wars/"], ["Coringa", "/mousepad/coringa-joker/"], ["Aranhaverso", "/mousepad/aranhaverso-miles-morales/"], ["Disney", "/mousepad/disney/"], ["O Senhor dos Anéis", "/mousepad/senhor-dos-aneis/"]],
+      "mais": ["Todos os mouse pads", "/mousepad/"]
+    },
+    {
+      "id": "linux", "titulo": "Linux e comunidade", "rotulo": "comunidade",
+      "imagem": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/prev-mouse-pad-90x40cm-c309db830179d041a917491444700173-640-0.webp",
+      "alt": "Mouse pad Big Linux sobre a mesa com teclado e mouse",
+      "links": [["Big Linux", "/parceiros/big-linux4/"], ["BIGCOMMUNITY", "/parceiros/bigcommunity/"], ["Games no Linux", "/parceiros/games-no-linux/"], ["Bate-Papo Nerd", "/parceiros/bate-papo-nerd/"]],
+      "mais": ["Todas as coleções", "/parceiros/"]
+    }
+  ],
+  "camisetas": [["Oversized", "/camisas/oversized/"], ["T-shirt", "/camisas/t-shirt/"], ["Todas as camisetas", "/camisas/"]],
+  "cores": [["Preto", "/cores/preto/", "#0E0E12"], ["Branco", "/cores/branco/", "#FFFFFF"], ["Azul", "/cores/azul/", "#3B6FD8"], ["Rosa", "/cores/rosa/", "#F0A7C1"]],
+  "destaque": {
+    "img": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/prev-mouse-pad-90x40cm-c309db830179d041a917491444700173-480-0.webp",
+    "alt": "Mouse pad Big Linux 1 sobre a mesa", "tag": "> campanha biglinux", "titulo": "15% OFF na coleção BigLinux", "href": "/parceiros/big-linux4/", "cta": "Ver coleção"
+  }
+}

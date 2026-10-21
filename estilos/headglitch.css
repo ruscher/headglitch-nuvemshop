@@ -15,6 +15,16 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 
+/* Orbitron (fonte oficial da marca, kit em material/) para títulos de impacto */
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 500 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
 /* ===== Tokens =====
    Valores claros primeiro (navegadores sem light-dark() ficam no modo claro);
    o bloco @supports troca para pares claro/escuro. O modo segue o sistema e pode
@@ -117,33 +127,22 @@ body { background: var(--hg-bg); color: var(--hg-text); }
   color: var(--hg-eyebrow);
 }
 .hg-eyebrow--dark { color: var(--hg-indigo-light); }
-.hg-hero-title {
-  margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  font-size: clamp(40px, 5.6vw, 80px);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  color: #FFFFFF;
-  text-shadow: var(--hg-glitch);
-}
-.hg-hero-lead { margin: 20px 0 0; max-width: 34em; font-size: 18px; line-height: 1.55; color: #C9C9D3; }
-.hg-support { margin: 0; font-size: 14px; color: #A3A3B1; }
 .hg-section-title,
-#ns-section-franchises :is(h2, .h2),
+.heading-block.h2,
 #ns-section-product_types :is(h2, .h2) {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  font-size: clamp(28px, 3.4vw, 44px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
   color: var(--hg-text);
 }
 .hg-section-title--dark,
 #ns-section-product_types :is(h2, .h2) { color: #FFFFFF; }
 /* Rótulo terminal sobre os títulos das seções de categorias */
-#ns-section-franchises :is(h2, .h2)::before,
 #ns-section-product_types :is(h2, .h2)::before {
   display: block;
   margin-bottom: 10px;
@@ -154,16 +153,14 @@ body { background: var(--hg-bg); color: var(--hg-text); }
   line-height: 1;
   color: var(--hg-eyebrow);
 }
-#ns-section-franchises :is(h2, .h2)::before { content: '> universos geek'; }
 #ns-section-product_types :is(h2, .h2)::before { content: '> monte seu setup'; color: var(--hg-indigo-light); }
 
 /* Seções com cor fixa no editor: seguem os tokens (estilo inline exige !important) */
-#ns-section-franchises,
-#ns-section-franchises .js-carousel-section { background-color: var(--hg-surface-2) !important; }
 #ns-section-trust { --section-icon-color: var(--hg-accent) !important; }
-:root[data-hg-theme="dark"] #ns-section-product_types .js-carousel-section { background-color: #121219 !important; }
+#ns-section-product_types { background-color: #0E0E12; }
+:root[data-hg-theme="dark"] :is(#ns-section-product_types, #ns-section-product_types .js-carousel-section) { background-color: #121219 !important; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-hg-theme="light"]) #ns-section-product_types .js-carousel-section { background-color: #121219 !important; }
+  :root:not([data-hg-theme="light"]) :is(#ns-section-product_types, #ns-section-product_types .js-carousel-section) { background-color: #121219 !important; }
 }
 
 .category-item-image { border-radius: 16px; overflow: hidden; background: var(--hg-surface); }
@@ -215,7 +212,8 @@ header .search-submit-btn { color: #D8D8E2; }
 .product-item-image { transition: scale 0.6s var(--hg-ease); }
 .product-item-image-secondary { display: none !important; }
 @media (hover: hover) {
-  .product-item:hover { transform: translateY(-4px); border-color: var(--hg-line-strong); box-shadow: 0 22px 44px -18px var(--hg-shadow-c); }
+  /* deslocamento índigo/coral do logo como borda do card em foco */
+  .product-item:hover { transform: translateY(-4px); border-color: var(--hg-line-strong); box-shadow: -3px 0 0 var(--hg-indigo), 3px 0 0 var(--hg-coral), 0 22px 44px -18px var(--hg-shadow-c); }
   .product-item:hover .product-item-image { scale: 1.035; }
   .product-item:hover .product-item-image-container::after { transform: scaleX(1); }
 }
@@ -312,7 +310,11 @@ header .search-submit-btn { color: #D8D8E2; }
   transition: border-color var(--hg-dur), background var(--hg-dur), color var(--hg-dur);
 }
 .btn-variant:hover { border-color: var(--hg-text) !important; }
+.btn-variant.btn-variant-no-stock { border-style: dashed !important; background: transparent !important; color: var(--hg-muted) !important; }
 .btn-variant.selected { background: var(--hg-cta-bg) !important; border-color: var(--hg-cta-bg) !important; color: var(--hg-cta-fg) !important; }
+.btn-variant.btn-variant-no-stock.selected { background: var(--hg-surface-2) !important; border-color: var(--hg-muted) !important; color: var(--hg-muted) !important; }
+/* Botões de compartilhar: alvo de toque de 24 px ou mais (WCAG 2.5.8) */
+.social-share-link { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; }
 .product-quantity-control { border-radius: 12px !important; }
 .input-append .js-shipping-input.form-control { border-radius: 12px 0 0 12px !important; }
 .input-append .js-calculate-shipping { border-radius: 0 12px 12px 0 !important; border-color: var(--hg-line-strong); }
@@ -324,6 +326,10 @@ header .search-submit-btn { color: #D8D8E2; }
   .swiper-button-outside.swiper-button-next { right: 0; }
   .swiper-button-outside.swiper-button-prev { left: 0; }
 }
+
+/* CLS: o tema só esconde estes elementos no CSS assíncrono ou depois do JS, e a página pulava */
+@media (max-width: 767px) { .filters-desktop-heading, .filters-desktop-content { display: none; } }
+@media (min-width: 768px) { .js-nav-desktop-container { visibility: visible !important; height: auto !important; } }
 
 /* Fundos de modal: escuros nos dois modos (o tema usa a cor do texto, que clareia no escuro) */
 .modal-overlay,

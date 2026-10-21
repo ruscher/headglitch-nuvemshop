@@ -1,5 +1,5 @@
-<style>/*@css hero.css*/</style>
 <div class="hg-stage" data-hg-stage aria-roledescription="carrossel" aria-label="Destaques HeadGlitch">
+  <div class="hg-stage__bar" aria-hidden="true"><span>~/drop/destaques</span><span data-hg-count>01/05</span></div>
   <div class="hg-stage__viewport">
     <figure class="hg-scene is-active" data-tag="&gt; setup" data-title="Mouse pads speed, do 45×40 ao 120×40 cm" data-href="/mousepad/" data-cta="Ver mouse pads">
       <img src="https://dcdn-us.mitiendanube.com/stores/004/667/366/products/prev-mouse-pad-90x40cm-416cba021e55cfaa7817509573526520-640-0.webp" srcset="https://dcdn-us.mitiendanube.com/stores/004/667/366/products/prev-mouse-pad-90x40cm-416cba021e55cfaa7817509573526520-480-0.webp 480w, https://dcdn-us.mitiendanube.com/stores/004/667/366/products/prev-mouse-pad-90x40cm-416cba021e55cfaa7817509573526520-640-0.webp 640w" sizes="(max-width: 767px) 92vw, 560px" alt="Mouse pad Games no Linux 3 sobre a mesa, com teclado e mouse" width="640" height="640" fetchpriority="high">
@@ -35,7 +35,7 @@
   if (!st || st.dataset.ready) return; st.dataset.ready = '1';
   var cenas = [].slice.call(st.querySelectorAll('.hg-scene'));
   var dots = st.querySelector('[data-hg-dots]'), btn = st.querySelector('[data-hg-toggle]');
-  var tag = st.querySelector('[data-hg-tag]'), tit = st.querySelector('[data-hg-title]'), lnk = st.querySelector('[data-hg-link]');
+  var cont = st.querySelector('[data-hg-count]'), tag = st.querySelector('[data-hg-tag]'), tit = st.querySelector('[data-hg-title]'), lnk = st.querySelector('[data-hg-link]');
   var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var atual = 0, pausado = reduz, timer = null;
   cenas.forEach(function (c, i) {
@@ -50,6 +50,7 @@
     var c = cenas[atual]; c.classList.add('is-active');
     tag.textContent = c.dataset.tag.replace('&gt;', '>'); tit.textContent = c.dataset.title;
     lnk.href = c.dataset.href; lnk.textContent = c.dataset.cta;
+    if (cont) cont.textContent = ('0' + (atual + 1)).slice(-2) + '/' + ('0' + cenas.length).slice(-2);
     [].forEach.call(dots.children, function (d, k) { d.setAttribute('aria-current', k === atual ? 'true' : 'false'); });
     if (!reduz) { st.classList.add('is-glitching'); setTimeout(function () { st.classList.remove('is-glitching'); }, 450); }
   }
