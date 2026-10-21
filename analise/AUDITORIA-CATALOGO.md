@@ -116,3 +116,13 @@ duas vezes, sem efeito e sem dano). Por isso os vínculos foram ajustados pela t
   personalizados ao plano Escala. Ver a seção 6.
 - Variação "Cor" usada como tamanho em 3 mouse pads CSGO ("Cor: 60x40").
 - "Porta Copos" (3 categorias) já estava oculta antes desta rodada. Não foi alterada.
+
+## 6. Filtro de cor: o que foi testado e por que parou
+
+| Caminho | Resultado |
+|---|---|
+| Campo personalizado **Cor** (lista: Preto, Branco, Azul, Rosa) | Criado e preenchido em 1 produto. O serviço de filtros não o oferece (`available_metafields: []`); a Central de Atendimento associa campos personalizados ao plano Escala. O campo fica criado, sem efeito na loja, para quando o plano permitir |
+| **Variação nativa "Cor"** (com amostras de cor) | Testada sem salvar. Ao adicionar a propriedade, a Nuvemshop **recria as variações**: o estoque vira "∞" e SKU e código de barras são perdidos. Os 75 produtos somam 377 variações, todas com SKU (23 com código de barras), e a loja usa **Bling, UpSeller ERP e HubNoov (marketplaces)**, que vinculam por SKU e ID da variação. **Interrompido antes de salvar; nenhum produto foi alterado** |
+| Categorias de cor (Cores › Preto…) | Viável sem risco para variações e integrações, mas não combina com outros filtros |
+
+Decisão pendente com o dono da loja: categorias de cor agora e/ou plano Escala para o filtro por campo.
