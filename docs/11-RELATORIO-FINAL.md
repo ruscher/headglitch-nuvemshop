@@ -46,18 +46,26 @@
   - sem bibliotecas;
   - nenhuma imagem nova a baixar.
 
+## Situação
+
+- **Publicado** em 21/10/2026 (PR #16, merge `fe847ea`).
+- **Logo e favicon:** trocados no painel.
+- **Filtros de cor e tamanho:** corrigidos na origem.
+- **Lighthouse ao vivo:** ver [08-PERFORMANCE.md](08-PERFORMANCE.md).
+- **Núcleo sob demanda:** correção de desempenho do produto, em PR próprio.
+
 ## Pendências
 
 | Item | Por que ficou | O que fazer |
 |---|---|---|
-| **Publicar esta fase** | publicar exige autorização do dono da loja | autorizar; depois rodar `ROTULO=publicado-next npm run lighthouse` para a comparação real |
-| **Logo horizontal branco e favicon** | o logo do cabeçalho e o favicon são configurados no painel (imagem enviada), não no tema | arquivos prontos em [`marca/`](../marca/); envio no painel junto com a publicação, mediante autorização |
-| **Filtro "Cor" com tamanhos (3 mouse pads CSGO)** | o painel não troca o tipo da propriedade; recriar muda os IDs das variações | recriação autorizada com SKU e estoque iguais; feita depois do lote de tamanhos, com lista dos 12 SKUs para revincular no Bling/UpSeller/HubNoov |
-| Jujutsu Kaisen Gojo e Sukuna 1 ("45X40cm" e "45X40") | duas estampas no mesmo tamanho; padronizar criaria duplicata | separar as estampas em outra propriedade (ex.: "Estampa") ou em dois produtos; decisão comercial |
-| Lista de categorias do filtro (`axe list`) | estrutura HTML do tema controlada pelo JS do acordeão | só com fork ou correção da Nuvemshop |
+| **Revincular as 12 variações CSGO** no Bling/UpSeller/HubNoov | os IDs mudaram na recriação (SKU iguais) | mapa em `analise/catalogo/csgo-mapa-ids-variacoes.tsv` |
+| **Códigos de barras corrompidos** (`7,90E+12`) em 2.809 variações de 702 produtos | importação antiga por planilha; o EAN real se perdeu | reimportar os códigos corretos a partir do Bling/ERP (precisa do arquivo de origem) |
+| **"Tamanhos", "CS GO", "Mousepad gamer", "Tamanha"** em 159 produtos | criam filtros separados de "Tamanho"; o painel só corrige recriando as variações (IDs novos) | decidir: recriar como nos CSGO (com o mapa de IDs) ou manter |
+| Jujutsu Kaisen Gojo e Sukuna 1 ("45X40cm" e "45X40") | duas estampas no mesmo tamanho | separar por "Estampa" ou em dois produtos |
+| Lista de categorias do filtro (`axe list`) | estrutura HTML do tema | só com fork ou correção da Nuvemshop |
 | TBT e "cookies de terceiros" | JS do tema e pixels do Meta, TikTok e GA4 | revisar quais pixels são usados |
-| LCP da categoria no Lighthouse celular | fade da primeira foto controlado pelo JS do tema | só com fork |
-| Página 404 em cache antigo | cache da plataforma | conferir depois do envio; se persistir, chamado no suporte |
+| LCP da categoria no Lighthouse celular | fade da 1ª foto controlado pelo JS do tema | só com fork |
+| Página 404 em cache antigo | cache da plataforma | se persistir, chamado no suporte |
 
 ## Publicação e reversão
 
