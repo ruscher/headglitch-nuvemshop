@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const dest = process.argv[2];
+const b = await chromium.connectOverCDP('http://127.0.0.1:9333');
+const p = b.contexts()[0].pages()[0];
+await p.goto('https://headglitch.lojavirtualnuvem.com.br/admin/products/import', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(6000);
+await p.getByText('Exportar', { exact: true }).first().click(); await p.waitForTimeout(2000);
+const cdp = await b.newBrowserCDPSession();
+await cdp.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: dest, eventsEnabled: true });
+const cb = p.getByRole('checkbox', { name: /Incluir descrições/ });
+if (!(await cb.isChecked().catch(() => false))) await p.locator('label').filter({ hasText: 'Incluir descrições' }).click();
+const done = new Promise(res => cdp.on('Browser.downloadProgress', e => { if (e.state === 'completed' || e.state === 'canceled') res(e.state); }));
+await p.getByRole('button', { name: 'Exportar', exact: true }).click();
+console.log('download:', await Promise.race([done, new Promise(r => setTimeout(() => r('timeout'), 120000))]));
+process.exit(0);

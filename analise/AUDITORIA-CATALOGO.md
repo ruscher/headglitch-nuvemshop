@@ -84,3 +84,35 @@ fica pendente de aprovação, com amostra e backup.
 - Página "Trocas e Devoluções" com a política revisada (7 dias de desistência, troca de tamanho em 30 dias e 90 dias para
   defeito), no lugar do texto modelo da plataforma. Texto-fonte: [`conteudo/trocas-e-devolucoes.html`](../conteudo/trocas-e-devolucoes.html).
 - Linha de trocas na página de produto: "Desistência em 7 dias · troca de tamanho em 30 dias".
+
+## 5. Correções aplicadas no catálogo (20/10/2026, autorizadas)
+
+Backup antes de tudo: `backups/catalogo-2026-10-20-original.csv` (fora do Git). Depois de cada lote, o catálogo foi
+exportado de novo e comparado com o backup ([`catalogo/diff-categorias.txt`](catalogo/diff-categorias.txt)):
+**10 diferenças, todas na coluna Categorias**. Nada mudou em preço, estoque, variações ou descrições dos 944 produtos.
+
+| Correção | Resultado verificado |
+|---|---|
+| Categoria **Parceiros › BigCommunity** criada (`/parceiros/bigcommunity/`) | Lista os 5 produtos BigCommunity |
+| Categorias "BIG COMMUNITY"/"BIG COOMUNITY" renomeadas para **BigCommunity** (endereços mantidos) | 6 categorias |
+| Camisas oversized BigCommunity saíram de *T-shirt › Big Linux* e foram para *Oversized › BigCommunity* | `/camisas/oversized/big-community2/` lista as 2 |
+| Mouse pads BigCommunity 1, 2 e 3 vinculados a *Parceiros › BigCommunity* | vínculos Big Linux mantidos |
+| 4 almofadas **Big Linux** desvinculadas de *Almofadas › BigCommunity* (vínculo errado) | continuam em Almofadas › Big Linux |
+| Copo térmico desvinculado da árvore duplicada *Copos* | continua em Copos térmicos › Big Linux |
+| **27 categorias ocultadas** (vazias ou duplicadas), sem apagar | 0 categorias visíveis vazias (103 visíveis) |
+| **28 redirecionamentos 301** (das ocultas para a categoria-mãe ou para o parceiro, mais os 2 de grafia) | todos testados com resposta 301 |
+| DEADPOLL → **DEADPOOL** (`/mousepad/deadpool/`), THE WEENKD → **THE WEEKND** (`/mousepad/the-weeknd/`) | endereços antigos com 301 |
+| FIRSTGLITCH passou de ilimitada para **20/10/2026 – 31/12/2026** (10%, toda a loja) | preço com desconto mantido na loja |
+
+**Limitação encontrada:** a importação por planilha da Nuvemshop **não altera categorias de produtos existentes** (testado
+duas vezes, sem efeito e sem dano). Por isso os vínculos foram ajustados pela tela de cada produto.
+
+### Pendências
+- **"Comum" dentro de Camisas:** a categoria raiz "COMUM" (28 camisetas) precisa ser **arrastada** para dentro de "CAMISAS"
+  em *Produtos › Categorias*. É uma ação manual de 5 segundos que a automação não conseguiu fazer com segurança. Depois disso,
+  é preciso criar o 301 `/comum/` → `/camisas/comum/`.
+- **Filtro de cor:** o campo personalizado **Cor** (Preto, Branco, Azul, Rosa) foi criado e preenchido em 1 produto de teste.
+  O serviço de filtros ainda não o oferece (`available_metafields` vazio), e a Central de Atendimento associa campos
+  personalizados ao plano Escala. Ver a seção 6.
+- Variação "Cor" usada como tamanho em 3 mouse pads CSGO ("Cor: 60x40").
+- "Porta Copos" (3 categorias) já estava oculta antes desta rodada. Não foi alterada.
