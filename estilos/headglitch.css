@@ -330,6 +330,10 @@ header .search-submit-btn { color: #D8D8E2; }
 /* CLS: o tema só esconde estes elementos no CSS assíncrono ou depois do JS, e a página pulava */
 @media (max-width: 767px) { .filters-desktop-heading, .filters-desktop-content { display: none; } }
 @media (min-width: 768px) { .js-nav-desktop-container { visibility: visible !important; height: auto !important; } }
+/* Logo: o tema usa width/height auto (a área colapsa até a imagem lazy chegar e a busca pulava ~190 px).
+   Com a altura definida, a largura sai da proporção dos atributos width/height da imagem. */
+.logo-img { height: var(--logo-height-mobile, 45px); width: auto; }
+@media (min-width: 768px) { .logo-img { height: var(--logo-height-desktop, 60px); } }
 
 /* Fundos de modal: escuros nos dois modos (o tema usa a cor do texto, que clareia no escuro) */
 .modal-overlay,

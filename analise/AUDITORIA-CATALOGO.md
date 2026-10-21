@@ -166,6 +166,14 @@ de tamanho ("45x40" e "45x40cm"), que dividem o filtro.
 | Filtro **Tamanho** com grafias separadas ("70x30" e "70x30cm") | **95 produtos** padronizados editando só o texto do valor (lista em [`catalogo/tamanhos-padronizados.tsv`](catalogo/tamanhos-padronizados.tsv)); cada um conferido na loja com os mesmos IDs, SKU e estoque. Maiúsculas não separam o filtro (a loja ignora). 1 produto mantido (Jujutsu Kaisen Gojo e Sukuna 1: "45X40cm" e "45X40" são duas estampas no mesmo tamanho) |
 | BigCommunity | 6 categorias renomeadas para **BIGCOMMUNITY** |
 
+**Verificação final (exportação depois dos filtros × exportação da manhã):**
+- comparando por SKU, as 3.593 SKUs continuam todas, sem nenhuma nova;
+- preço, preço promocional, estoque, peso, medidas e código de barras estão idênticos;
+- as diferenças linha a linha em [`catalogo/diff-pos-filtros-2026-10-21.txt`](catalogo/diff-pos-filtros-2026-10-21.txt) vêm do texto dos tamanhos, do nome
+  da propriedade nos 3 CSGO, de BIGCOMMUNITY e da nova ordem das variações recriadas;
+- único efeito colateral: o **Custo** das 12 variações CSGO recriadas passou de vazio para `0.00` (padrão da plataforma ao
+  criar variação). Não afeta o preço; só aparece em relatórios de margem.
+
 ### Achados que dependem de decisão
 
 1. **Códigos de barras corrompidos:**
