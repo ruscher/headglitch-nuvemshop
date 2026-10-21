@@ -40,7 +40,7 @@
   ];
   var CAMISETAS = [['Oversized', '/camisas/oversized/'], ['T-shirt', '/camisas/t-shirt/'], ['Todas as camisetas', '/camisas/']];
   var COMUNIDADE = [
-    ['Big Linux', '/parceiros/big-linux4/'], ['BigCommunity', '/parceiros/bigcommunity/'],
+    ['Big Linux', '/parceiros/big-linux4/'], ['BIGCOMMUNITY', '/parceiros/bigcommunity/'],
     ['Games no Linux', '/parceiros/games-no-linux/'], ['Bate-Papo Nerd', '/parceiros/bate-papo-nerd/']
   ];
   var CORES = [['Preto', '/cores/preto/', '#0E0E12'], ['Branco', '/cores/branco/', '#FFFFFF'], ['Azul', '/cores/azul/', '#3B6FD8'], ['Rosa', '/cores/rosa/', '#F0A7C1']];
