@@ -41,6 +41,6 @@ Nenhum teste finaliza compra: o carrinho é de sessão anônima, sem checkout. O
 | Ação | Verificação |
 |---|---|
 | 6 categorias "BigCommunity" → **BIGCOMMUNITY** | título das páginas na loja |
-| Tamanhos sem "cm" padronizados: **94 produtos** | cada um conferido na loja (mesmos IDs, SKU e estoque, só o texto mudou); o lote para no primeiro desvio. 1 mantido de propósito (Gojo/Sukuna) |
+| Tamanhos sem "cm" padronizados: **95 produtos** | cada um conferido na loja (mesmos IDs, SKU e estoque, só o texto mudou); o lote para no primeiro desvio. 1 mantido de propósito (Gojo/Sukuna) |
 | "Cor" usada como tamanho nos 3 CSGO | **recriadas como "Tamanho"** com preço, SKU, estoque, código de barras, peso, medidas e imagem iguais (conferência antes de salvar e na loja). IDs novos em `analise/catalogo/csgo-mapa-ids-variacoes.tsv`. Filtro Cor: só Azul e Preto |
 | Logo e favicon | logo horizontal branco e favicon do ícone oficial enviados no painel; anteriores guardados em `backups/marca-anterior/` |

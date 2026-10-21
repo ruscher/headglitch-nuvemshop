@@ -163,7 +163,7 @@ de tamanho ("45x40" e "45x40cm"), que dividem o filtro.
 | Ação | Resultado verificado |
 |---|---|
 | Filtro **Cor** mostrava tamanhos | 3 mouse pads CSGO (Logo 1, Mapas 1, Imperatriz Empress 2) tinham a propriedade "Cor" com 60x40…90x40. O painel não troca o tipo da propriedade, então as 12 variações foram **recriadas como "Tamanho"** (60x40cm…90x40cm), com preço, SKU, estoque, código de barras, peso, medidas, visibilidade e imagem de cada variação iguais aos de antes (backup lido no painel, conferência antes de salvar e na loja depois). **Os IDs das variações mudaram**: mapa antigo → novo em [`catalogo/csgo-mapa-ids-variacoes.tsv`](catalogo/csgo-mapa-ids-variacoes.tsv), para revincular no Bling/UpSeller/HubNoov. Filtro Cor na loja: só **Azul** e **Preto** |
-| Filtro **Tamanho** com grafias separadas ("70x30" e "70x30cm") | **94 produtos** padronizados editando só o texto do valor (lista em [`catalogo/tamanhos-padronizados.tsv`](catalogo/tamanhos-padronizados.tsv)); cada um conferido na loja com os mesmos IDs, SKU e estoque. Maiúsculas não separam o filtro (a loja ignora). 1 produto mantido (Jujutsu Kaisen Gojo e Sukuna 1: "45X40cm" e "45X40" são duas estampas no mesmo tamanho) |
+| Filtro **Tamanho** com grafias separadas ("70x30" e "70x30cm") | **95 produtos** padronizados editando só o texto do valor (lista em [`catalogo/tamanhos-padronizados.tsv`](catalogo/tamanhos-padronizados.tsv)); cada um conferido na loja com os mesmos IDs, SKU e estoque. Maiúsculas não separam o filtro (a loja ignora). 1 produto mantido (Jujutsu Kaisen Gojo e Sukuna 1: "45X40cm" e "45X40" são duas estampas no mesmo tamanho) |
 | BigCommunity | 6 categorias renomeadas para **BIGCOMMUNITY** |
 
 ### Achados que dependem de decisão
