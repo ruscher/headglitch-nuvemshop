@@ -126,6 +126,10 @@ header .search-submit-btn { color: #D8D8E2; }
   font-size: 16px;
 }
 
+/* Rodapé: um único telefone. O número cru do WhatsApp sai daqui; o WhatsApp
+   continua acessível pelo botão flutuante e pela faixa de vantagens. */
+.footer-menu-list li:has(> a[href^="https://wa.me"]) { display: none; }
+
 /* Acessibilidade */
 :focus-visible {
   outline: 2px solid var(--hg-indigo);

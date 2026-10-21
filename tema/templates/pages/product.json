@@ -62,10 +62,10 @@
                   "type": "icon-text-item",
                   "settings": {
                     "icon_source": "design",
-                    "icon": "whatsapp",
-                    "title": "Trocas pelo WhatsApp",
-                    "description": "(21) 97236-5725",
-                    "link": "https://wa.me/5521972365725"
+                    "icon": "returns",
+                    "title": "Trocas e devoluções",
+                    "description": "Desistência em 7 dias · troca de tamanho em 30 dias",
+                    "link": "/trocas-e-devolucoes/"
                   }
                 }
               },
