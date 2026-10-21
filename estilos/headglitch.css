@@ -238,6 +238,42 @@ header .search-submit-btn { color: #D8D8E2; }
   .product-item-price { font-size: 17px; }
 }
 
+/* ===== Página de produto ===== */
+.product-price-display {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--hg-ink);
+}
+.product-price-compare { color: #6B6B76 !important; }
+.product-offer-label {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: var(--hg-radius-pill);
+  background: #FBE9E9;
+  color: #9E3B3F !important;
+  font-size: 13px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.product-offer-label * { color: inherit !important; }
+.btn-variant {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  min-height: 44px;
+  border-radius: 12px !important;
+  border: 1px solid #D6D6E0 !important;
+  font-weight: 600;
+  transition: border-color var(--hg-dur), background var(--hg-dur), color var(--hg-dur);
+}
+.btn-variant:hover { border-color: var(--hg-ink) !important; }
+.btn-variant.selected { background: var(--hg-ink) !important; border-color: var(--hg-ink) !important; color: #FFFFFF !important; }
+.product-quantity-control,
+.js-shipping-input.form-control { border-radius: 12px !important; }
+.js-product-form .js-addtocart.btn { border-radius: var(--hg-radius-pill) !important; min-height: 52px; font-weight: 700; }
+
 /* ===== Hero: palco de cenas ===== */
 .hg-stage {
   position: relative;
