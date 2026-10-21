@@ -3,7 +3,15 @@
  * Fonte da verdade: este arquivo. O scripts/aplicar-tema.py o copia para
  * tema/config/settings_data.json (campo css_code), único caminho aceito sem fork.
  */
-@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+/* VT323 direto do Google Fonts (a plataforma quebra @import dentro do CSS personalizado) */
+@font-face {
+  font-family: 'VT323';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/vt323/v18/pxiKyp0ihIEF2isfFJU.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
 
 :root {
   --hg-ink: #0E0E12;
@@ -191,7 +199,7 @@ header .search-submit-btn { color: #D8D8E2; }
   letter-spacing: -0.01em;
   color: var(--hg-ink);
 }
-.product-item-price-compare { font-size: 13px; color: #6B6B76; }
+.product-item-price-compare { font-size: 13px; color: #6B6B76 !important; opacity: 1 !important; }
 .product-item-discount {
   padding: 2px 8px;
   border-radius: var(--hg-radius-pill);
