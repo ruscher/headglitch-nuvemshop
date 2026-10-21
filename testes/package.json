@@ -1,0 +1,16 @@
+{
+  "name": "headglitch-testes",
+  "private": true,
+  "description": "Testes visuais, funcionais, de acessibilidade e desempenho do tema HeadGlitch na prévia local (sem publicar)",
+  "type": "module",
+  "scripts": {
+    "funcional": "node funcional.mjs",
+    "regressao": "node regressao.mjs",
+    "acessibilidade": "node axe.mjs",
+    "desempenho": "node perf.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "playwright": "1.56.1"
+  }
+}

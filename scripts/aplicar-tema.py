@@ -61,6 +61,8 @@ AJUSTES = {
     'last_product_category': False,
     'product_sku': False,
     'product_stock': False,
+    # Cards: sem troca de foto no hover (a foto principal é a protagonista)
+    'product_hover': False,
     'compare_price_saved_money': True,
     'payment_discount_price': True,
     'product_detail_installments': True,
@@ -71,6 +73,12 @@ AJUSTES = {
 
 
 LIMITE_CSS = 15000  # limite do campo custom_css na Nuvemshop
+ESTILOS = RAIZ / 'estilos'
+HOME = RAIZ / 'tema' / 'templates' / 'pages' / 'home.json'
+PAGINAS = RAIZ / 'tema' / 'templates' / 'pages'
+COMPONENTES = RAIZ / 'componentes'
+# Seções cuja prioridade de carregamento depende da posição (section.index): o núcleo vai depois delas
+NUCLEO_NO_FIM = {'category.json', 'search.json'}
 
 
 def minificar(css):
@@ -83,8 +91,23 @@ def minificar(css):
     return css.strip()
 
 
-HOME = RAIZ / 'tema' / 'templates' / 'pages' / 'home.json'
-COMPONENTES = RAIZ / 'componentes'
+def compactar_js(js):
+    """Tira o comentário de abertura, comentários de linha inteira e a indentação (sem mexer no código)."""
+    js = re.sub(r'^/\*.*?\*/\s*', '', js, flags=re.S)
+    linhas = [l.strip() for l in js.splitlines()]
+    return '\n'.join(l for l in linhas if l and not l.startswith('//'))
+
+
+def montar_componente(nome):
+    """Lê componentes/<nome> e embute os arquivos indicados por /*@css x*/ e /*@js x*/."""
+    html = (COMPONENTES / nome).read_text(encoding='utf-8')
+    html = re.sub(r'/\*@css ([\w.-]+)\*/', lambda m: minificar((ESTILOS / m.group(1)).read_text(encoding='utf-8')), html)
+    html = re.sub(r'/\*@js ([\w.-]+)\*/', lambda m: compactar_js((COMPONENTES / m.group(1)).read_text(encoding='utf-8')), html)
+    return html
+
+
+def bloco_code(codigo):
+    return {'type': 'code', 'settings': {'code': codigo, 'width': 'fill'}}
 
 
 def aplicar_componentes():
@@ -94,15 +117,14 @@ def aplicar_componentes():
     # Palco de cenas do hero, no lugar da imagem estática
     texto = secoes['hero']['blocks']
     texto.pop('hero_image', None)
-    texto['hero_stage'] = {'type': 'code', 'settings': {'code': (COMPONENTES / 'hero-palco.html').read_text(encoding='utf-8'), 'width': 'fill'}}
+    texto['hero_stage'] = bloco_code(montar_componente('hero-palco.html'))
     secoes['hero']['block_order'] = ['hero_text', 'hero_stage']
     # Campanha BigLinux logo depois da faixa de vantagens
     secoes['campaign'] = {
         'type': 'custom',
         'settings': {'direction': 'column', 'alignment': 'start', 'section_width': 'page', 'gap': 0,
                      'vertical_padding': 48, 'horizontal_padding': 32},
-        'blocks': {'campaign_code': {'type': 'code', 'settings': {
-            'code': (COMPONENTES / 'campanha-biglinux.html').read_text(encoding='utf-8'), 'width': 'fill'}}},
+        'blocks': {'campaign_code': bloco_code(montar_componente('campanha-biglinux.html'))},
         'block_order': ['campaign_code'],
     }
     ordem = [s for s in home['order'] if s != 'campaign']
@@ -110,6 +132,28 @@ def aplicar_componentes():
     home['order'] = ordem
     HOME.write_text(json.dumps(home, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'componentes aplicados em {HOME.relative_to(RAIZ)}: hero_stage, campaign')
+
+
+def aplicar_nucleo():
+    """Põe o núcleo (aparência, mega menu, menu do celular) numa seção "custom" de cada página."""
+    codigo = montar_componente('nucleo.html')
+    total = 0
+    for arq in sorted(PAGINAS.rglob('*.json')):
+        if arq.name == 'password.json':
+            continue  # página de senha não tem cabeçalho nem menu
+        dados = json.loads(arq.read_text(encoding='utf-8'))
+        dados['sections']['hg_core'] = {
+            'type': 'custom',
+            'settings': {'direction': 'column', 'alignment': 'start', 'section_width': 'full', 'gap': 0,
+                         'vertical_padding': 0, 'horizontal_padding': 0},
+            'blocks': {'hg_core_code': bloco_code(codigo)},
+            'block_order': ['hg_core_code'],
+        }
+        ordem = [s for s in dados['order'] if s != 'hg_core']
+        dados['order'] = ordem + ['hg_core'] if arq.name in NUCLEO_NO_FIM else ['hg_core'] + ordem
+        arq.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        total += 1
+    print(f'núcleo ({len(codigo)} caracteres) aplicado em {total} páginas')
 
 
 def main():
@@ -122,6 +166,7 @@ def main():
     DADOS.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'{len(AJUSTES)} ajustes + css_code ({len(ajustes["css_code"])} caracteres) aplicados em {DADOS.relative_to(RAIZ)}')
     aplicar_componentes()
+    aplicar_nucleo()
 
 
 if __name__ == '__main__':

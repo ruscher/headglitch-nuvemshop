@@ -108,9 +108,9 @@ exportado de novo e comparado com o backup ([`catalogo/diff-categorias.txt`](cat
 duas vezes, sem efeito e sem dano). Por isso os vínculos foram ajustados pela tela de cada produto.
 
 ### Pendências
-- **"Comum" dentro de Camisas:** a categoria raiz "COMUM" (28 camisetas) precisa ser **arrastada** para dentro de "CAMISAS"
-  em *Produtos › Categorias*. É uma ação manual de 5 segundos que a automação não conseguiu fazer com segurança. Depois disso,
-  é preciso criar o 301 `/comum/` → `/camisas/comum/`.
+- **"Comum"**: em vez de mover a categoria (o editor da árvore passou a responder erro 400), ela foi **ocultada**.
+  Há 301 de `/comum/` → `/camisas/` e de `/comum/big-linux10/` → `/parceiros/big-linux4/`. As 28 camisetas continuam em
+  *Camisas* e em *Parceiros*.
 - **Filtro de cor:** o campo personalizado **Cor** (Preto, Branco, Azul, Rosa) foi criado e preenchido em 1 produto de teste.
   O serviço de filtros ainda não o oferece (`available_metafields` vazio), e a Central de Atendimento associa campos
   personalizados ao plano Escala. Ver a seção 6.
@@ -125,4 +125,35 @@ duas vezes, sem efeito e sem dano). Por isso os vínculos foram ajustados pela t
 | **Variação nativa "Cor"** (com amostras de cor) | Testada sem salvar. Ao adicionar a propriedade, a Nuvemshop **recria as variações**: o estoque vira "∞" e SKU e código de barras são perdidos. Os 75 produtos somam 377 variações, todas com SKU (23 com código de barras), e a loja usa **Bling, UpSeller ERP e HubNoov (marketplaces)**, que vinculam por SKU e ID da variação. **Interrompido antes de salvar; nenhum produto foi alterado** |
 | Categorias de cor (Cores › Preto…) | Viável sem risco para variações e integrações, mas não combina com outros filtros |
 
-Decisão pendente com o dono da loja: categorias de cor agora e/ou plano Escala para o filtro por campo.
+Decisão ("faça do seu jeito"): **categorias de cor** (*Cores › Preto, Branco, Azul, Rosa*), sem tocar em variações.
+O filtro por campo personalizado fica para quando o plano permitir.
+
+## 7. Produtos sem categoria e categorias de cor (21/10/2026)
+
+Na exportação, **114 produtos não tinham nenhuma categoria**. Eles não apareciam em listagem nenhuma, só na busca.
+O plano ([`catalogo/sem-categoria.tsv`](catalogo/sem-categoria.tsv), gerado por
+[`scripts/plano-sem-categoria.py`](../scripts/plano-sem-categoria.py)) define o tipo pelo nome do produto e a franquia
+pelos nomes das subcategorias existentes, com sinônimos. Não foi criada nenhuma categoria nova.
+
+| Destino | Produtos |
+|---|---|
+| Mouse Pad + franquia: League of Legends 42, Valorant 14, One Piece 7, Naruto 6, Harry Potter 5, Demon Slayer 4, Star Wars 3, Dragon Ball 3, DC 2, Marvel 1, Overlord 1, World of Warcraft 1 | 89 |
+| Só Mouse Pad (franquia sem subcategoria: Como Treinar seu Dragão, Assassins Pride, lisos etc.) | 24 |
+| Luminária de acrílico | 1 |
+
+Procedimento:
+- amostra de 3 produtos (tipo só, tipo + franquia, tipo + cor), conferida depois de recarregar;
+- depois, os 111 restantes, com nova tentativa automática (nenhuma foi necessária);
+- cada produto foi conferido depois de salvar: 114 de 114 com as categorias previstas.
+
+As **categorias de cor** foram criadas e os 5 produtos que tinham ficado de fora na rodada anterior entraram nelas
+(75 de 75 produtos coloridos).
+
+**Verificação final:** exportação de 21/10 comparada com a de 20/10 ([`catalogo/diff-final-2026-10-21.txt`](catalogo/diff-final-2026-10-21.txt)):
+- 944 produtos nas duas exportações;
+- **191 diferenças, todas na coluna Categorias** (os 114 acima, as cores e o DEADPOLL → DEADPOOL);
+- preço, estoque, SKU e variações sem alteração;
+- **0 produtos sem categoria.**
+
+Pendência de dados (não alterada, mexe em variação): "Cor" usada como tamanho em 3 mouse pads CSGO e valores duplicados
+de tamanho ("45x40" e "45x40cm"), que dividem o filtro.
