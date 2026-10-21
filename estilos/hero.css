@@ -1,4 +1,8 @@
 /* Hero da home: slogan editorial + palco de cenas com produtos reais (vai no componente hero-texto.html) */
+/* Mesmos arquivos que o tema já baixa, com font-display: optional e pré-carregamento (nucleo.html):
+   o texto do hero não muda de quebra de linha quando a fonte chega (evita CLS) */
+@font-face { font-family: 'HG Grotesk'; src: url(https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2) format('woff2'); font-weight: 300 700; font-display: optional; unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: 'HG Inter'; src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2'); font-weight: 100 900; font-display: optional; unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
 #ns-section-hero {
   position: relative;
   overflow: hidden;
@@ -45,8 +49,8 @@
   60% { clip-path: inset(0 0 0 0); transform: translateX(3px); }
   100% { clip-path: inset(0 0 0 0); transform: none; }
 }
-.hg-hero__title { margin: 0; max-width: 30em; font: 600 clamp(18px, 2vw, 22px)/1.35 'Space Grotesk', sans-serif; color: #FFFFFF; text-wrap: balance; }
-.hg-hero__lead { margin: 0; max-width: 36em; font-size: 16px; line-height: 1.6; color: #B9B9C6; }
+.hg-hero__title { margin: 0; max-width: 30em; font: 600 clamp(18px, 2vw, 22px)/1.35 'HG Grotesk', ui-sans-serif, system-ui, sans-serif; color: #FFFFFF; text-wrap: balance; }
+.hg-hero__lead { margin: 0; max-width: 36em; font-family: 'HG Inter', ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #B9B9C6; }
 .hg-hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .hg-cta {
   display: inline-flex;

@@ -239,7 +239,10 @@
   function buscaVisivel() {
     [].forEach.call(doc.querySelectorAll('.js-search-expand-form'), function (f) {
       var visivel = f.offsetParent !== null && getComputedStyle(f).visibility !== 'hidden';
-      if (visivel) f.removeAttribute('aria-hidden'); else f.setAttribute('aria-hidden', 'true');
+      if (visivel && f.hasAttribute('aria-hidden')) f.removeAttribute('aria-hidden');
+      else if (!visivel && f.getAttribute('aria-hidden') !== 'true') f.setAttribute('aria-hidden', 'true');
+      // o JS do tema recoloca o atributo depois de carregar: vigia e corrige
+      if (!f.hgVigiado) { f.hgVigiado = true; new MutationObserver(buscaVisivel).observe(f, { attributes: true, attributeFilter: ['aria-hidden', 'class', 'style'] }); }
     });
   }
   doc.addEventListener('keydown', function (e) {
