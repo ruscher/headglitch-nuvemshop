@@ -16,16 +16,42 @@
       "blocks": {
         "announcements": {
           "type": "nav-announcements",
-          "settings": { "alignment": "center", "gap": 16 },
-          "blocks": {
-            "a_ship": { "type": "announcement", "settings": { "text": "Envio em até 4 dias úteis" } },
-            "a_pix": { "type": "announcement", "settings": { "text": "Desconto no Pix em produtos selecionados" } },
-            "a_biglinux": { "type": "announcement", "settings": { "text": "Sua compra apoia o Big Linux", "link": "/parceiros/big-linux4/" } }
+          "settings": {
+            "alignment": "center",
+            "gap": 16
           },
-          "block_order": ["a_ship", "a_pix", "a_biglinux"]
+          "blocks": {
+            "a_promo": {
+              "type": "announcement",
+              "settings": {
+                "text": "10% OFF em toda a loja até 31/12",
+                "link": "/produtos/"
+              }
+            },
+            "a_ship": {
+              "type": "announcement",
+              "settings": {
+                "text": "Envio em até 4 dias úteis"
+              }
+            },
+            "a_biglinux": {
+              "type": "announcement",
+              "settings": {
+                "text": "Parte de cada compra apoia o BigLinux",
+                "link": "/parceiros/big-linux4/"
+              }
+            }
+          },
+          "block_order": [
+            "a_promo",
+            "a_ship",
+            "a_biglinux"
+          ]
         }
       },
-      "block_order": ["announcements"]
+      "block_order": [
+        "announcements"
+      ]
     },
     "header": {
       "type": "header",
@@ -47,7 +73,11 @@
       "blocks": {
         "logo": {
           "type": "header-logo",
-          "settings": { "height": 44, "use_different_mobile_height": true, "height_mobile": 34 }
+          "settings": {
+            "height": 44,
+            "use_different_mobile_height": true,
+            "height_mobile": 34
+          }
         },
         "utilities": {
           "type": "header-utilities",
@@ -82,8 +112,15 @@
           }
         }
       },
-      "block_order": ["logo", "utilities", "navigation"]
+      "block_order": [
+        "logo",
+        "utilities",
+        "navigation"
+      ]
     }
   },
-  "order": ["navigation_bar", "header"]
+  "order": [
+    "navigation_bar",
+    "header"
+  ]
 }

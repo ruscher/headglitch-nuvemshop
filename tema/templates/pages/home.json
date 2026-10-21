@@ -73,7 +73,7 @@
             "hero_support": {
               "type": "code",
               "settings": {
-                "code": "<p class=\"hg-support\">Sua compra apoia o Big Linux.</p>",
+                "code": "<p class=\"hg-support\">Parte de cada compra apoia o BigLinux.</p>",
                 "width": "fill"
               }
             }

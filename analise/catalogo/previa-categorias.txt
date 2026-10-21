@@ -1,0 +1,32 @@
+- Capa para Almofada de Microfibra com Zíper - 35x35cm - Sem Enchimento - Big Linux logo 1
+    antes:  ALMOFADAS > BIG LINUX, ALMOFADAS > BIG COMMUNITY, PARCEIROS > BIG LINUX
+    depois: ALMOFADAS > BIG LINUX, PARCEIROS > BIG LINUX
+- Capa para Almofada de Microfibra com Zíper - 45x45cm - Sem Enchimento - Big Linux logo 1
+    antes:  ALMOFADAS > BIG LINUX, ALMOFADAS > BIG COMMUNITY, PARCEIROS > BIG LINUX
+    depois: ALMOFADAS > BIG LINUX, PARCEIROS > BIG LINUX
+- Almofada de Microfibra com Zíper - 45x45cm - Com Enchimento - Big Linux logo 1
+    antes:  ALMOFADAS > BIG LINUX, ALMOFADAS > BIG COMMUNITY, PARCEIROS > BIG LINUX
+    depois: ALMOFADAS > BIG LINUX, PARCEIROS > BIG LINUX
+- Almofada de Microfibra com Zíper - 35x35cm - Com Enchimento - Big Linux logo 1
+    antes:  ALMOFADAS > BIG LINUX, ALMOFADAS > BIG COMMUNITY, PARCEIROS > BIG LINUX
+    depois: ALMOFADAS > BIG LINUX, PARCEIROS > BIG LINUX
+- Copo Térmico 360ml - Gravação a laser - Big Linux Logo 1
+    antes:  COPOS TÉRMICOS > BIG LINUX, COPOS > COPOS TÉRMICOS / GRAVAÇÃO A LASER > BIG LINUX, PARCEIROS > BIG LINUX
+    depois: COPOS TÉRMICOS > BIG LINUX, PARCEIROS > BIG LINUX
+- CAMISA OVERSIZED BRANCA - Big Community Logo 1
+    antes:  CAMISAS > T-SHIRT > BIG LINUX, CAMISAS > OVERSIZED > BIG LINUX, PARCEIROS > BIG LINUX
+    depois: CAMISAS > OVERSIZED > BIG LINUX, PARCEIROS > BIG LINUX, CAMISAS > OVERSIZED > BigCommunity, PARCEIROS > BigCommunity
+- CAMISA OVERSIZED PRETA - Big Community Logo 1
+    antes:  CAMISAS > T-SHIRT > BIG LINUX, CAMISAS > OVERSIZED > BIG LINUX, PARCEIROS > BIG LINUX
+    depois: CAMISAS > OVERSIZED > BIG LINUX, PARCEIROS > BIG LINUX, CAMISAS > OVERSIZED > BigCommunity, PARCEIROS > BigCommunity
+- Mouse Pad Gamer Grande - Big Community 3 - 90x40, 80x40, 60x40, 70x30 e 45x40
+    antes:  MOUSE PAD > BIG LINUX, PARCEIROS > BIG LINUX
+    depois: MOUSE PAD > BIG LINUX, PARCEIROS > BIG LINUX, PARCEIROS > BigCommunity
+- Mouse Pad Gamer Grande - Big Community 2 - 90x40, 80x40, 60x40, 70x30 e 45x40
+    antes:  MOUSE PAD > BIG LINUX, PARCEIROS > BIG LINUX
+    depois: MOUSE PAD > BIG LINUX, PARCEIROS > BIG LINUX, PARCEIROS > BigCommunity
+- Mouse Pad Gamer Grande - Big Community 1 - 90x40, 80x40, 60x40, 70x30 e 45x40
+    antes:  MOUSE PAD > BIG LINUX, PARCEIROS > BIG LINUX
+    depois: MOUSE PAD > BIG LINUX, PARCEIROS > BIG LINUX, PARCEIROS > BigCommunity
+
+10 produtos, 10 linhas em backups/import-categorias.csv
