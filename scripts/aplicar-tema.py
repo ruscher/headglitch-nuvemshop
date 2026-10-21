@@ -69,6 +69,35 @@ AJUSTES = {
 }
 
 
+HOME = RAIZ / 'tema' / 'templates' / 'pages' / 'home.json'
+COMPONENTES = RAIZ / 'componentes'
+
+
+def aplicar_componentes():
+    """Coloca os componentes HTML de componentes/ em blocos "code" da home (fonte da verdade: os .html)."""
+    home = json.loads(HOME.read_text(encoding='utf-8'))
+    secoes = home['sections']
+    # Palco de cenas do hero, no lugar da imagem estática
+    texto = secoes['hero']['blocks']
+    texto.pop('hero_image', None)
+    texto['hero_stage'] = {'type': 'code', 'settings': {'code': (COMPONENTES / 'hero-palco.html').read_text(encoding='utf-8'), 'width': 'fill'}}
+    secoes['hero']['block_order'] = ['hero_text', 'hero_stage']
+    # Campanha BigLinux logo depois da faixa de vantagens
+    secoes['campaign'] = {
+        'type': 'custom',
+        'settings': {'direction': 'column', 'alignment': 'start', 'section_width': 'page', 'gap': 0,
+                     'vertical_padding': 48, 'horizontal_padding': 32},
+        'blocks': {'campaign_code': {'type': 'code', 'settings': {
+            'code': (COMPONENTES / 'campanha-biglinux.html').read_text(encoding='utf-8'), 'width': 'fill'}}},
+        'block_order': ['campaign_code'],
+    }
+    ordem = [s for s in home['order'] if s != 'campaign']
+    ordem.insert(ordem.index('trust') + 1, 'campaign')
+    home['order'] = ordem
+    HOME.write_text(json.dumps(home, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(f'componentes aplicados em {HOME.relative_to(RAIZ)}: hero_stage, campaign')
+
+
 def main():
     dados = json.loads(DADOS.read_text(encoding='utf-8'))
     ajustes = dados['settings']
@@ -76,6 +105,7 @@ def main():
     ajustes['css_code'] = CSS.read_text(encoding='utf-8')
     DADOS.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'{len(AJUSTES)} ajustes + css_code ({len(ajustes["css_code"])} caracteres) aplicados em {DADOS.relative_to(RAIZ)}')
+    aplicar_componentes()
 
 
 if __name__ == '__main__':

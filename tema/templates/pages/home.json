@@ -84,18 +84,17 @@
             "hero_support"
           ]
         },
-        "hero_image": {
-          "type": "image",
+        "hero_stage": {
+          "type": "code",
           "settings": {
-            "image": "https://dcdn-us.mitiendanube.com/stores/004/667/366/products/prev-mouse-pad-90x40cm-416cba021e55cfaa7817509573526520-640-0.webp",
-            "link": "/produtos/mouse-pad-gamer-grande-games-no-linux-3-120x40-90x40-80x40-60x40-e-70x30/",
+            "code": "<div class=\"hg-stage\" data-hg-stage aria-roledescription=\"carrossel\" aria-label=\"Destaques HeadGlitch\">\n  <div class=\"hg-stage__viewport\">\n    <figure class=\"hg-scene is-active\" data-tag=\"&gt; setup\" data-title=\"Mouse pads speed, do 45×40 ao 120×40 cm\" data-href=\"/mousepad/\" data-cta=\"Ver mouse pads\">\n      <img src=\"https://dcdn-us.mitiendanube.com/stores/004/667/366/products/prev-mouse-pad-90x40cm-416cba021e55cfaa7817509573526520-640-0.webp\" alt=\"Mouse pad Games no Linux 3 sobre a mesa, com teclado e mouse\" width=\"640\" height=\"640\" fetchpriority=\"high\">\n    </figure>\n    <figure class=\"hg-scene\" data-tag=\"&gt; comunidade\" data-title=\"Coleção oficial BigLinux\" data-href=\"/parceiros/big-linux4/\" data-cta=\"Ver coleção\">\n      <img src=\"https://dcdn-us.mitiendanube.com/stores/004/667/366/products/camiseta-preta-big-linux-7aed8e73780ba1ef8217491460600400-640-0.webp\" alt=\"Camiseta preta com o logo BigLinux\" width=\"640\" height=\"640\" loading=\"lazy\">\n    </figure>\n    <figure class=\"hg-scene\" data-tag=\"&gt; dia a dia\" data-title=\"Copo térmico 360 ml com gravação a laser\" data-href=\"/copos-termicos/\" data-cta=\"Ver copos\">\n      <img src=\"https://dcdn-us.mitiendanube.com/stores/004/667/366/products/mod-1-c7ec563efef18f9b7717502577045239-640-0.webp\" alt=\"Copo térmico preto gravado com o logo BigLinux sobre madeira\" width=\"640\" height=\"640\" loading=\"lazy\">\n    </figure>\n    <figure class=\"hg-scene\" data-tag=\"&gt; vista o jogo\" data-title=\"Oversized Games no Linux\" data-href=\"/parceiros/games-no-linux/\" data-cta=\"Ver camisetas\">\n      <img src=\"https://dcdn-us.mitiendanube.com/stores/004/667/366/products/5-caras-jogando-junto-2-3d69490fde6fb1531a17509456582752-640-0.webp\" alt=\"Camiseta oversized preta Games no Linux com a frase 5 caras jogando junto\" width=\"640\" height=\"640\" loading=\"lazy\">\n    </figure>\n    <figure class=\"hg-scene\" data-tag=\"&gt; personalize\" data-title=\"Adesivos DTF UV das distros\" data-href=\"/adesivos/\" data-cta=\"Ver adesivos\">\n      <img src=\"https://dcdn-us.mitiendanube.com/stores/004/667/366/products/e508083b-0ee5-42dd-8dbb-f826100d8efa-f86659c201f5119c8317506834192481-640-0.webp\" alt=\"Cartela de adesivos com logos de distribuições Linux\" width=\"640\" height=\"640\" loading=\"lazy\">\n    </figure>\n  </div>\n  <div class=\"hg-stage__caption\" aria-live=\"polite\">\n    <div><span class=\"hg-stage__tag\" data-hg-tag>&gt; setup</span><span class=\"hg-stage__title\" data-hg-title>Mouse pads speed, do 45×40 ao 120×40 cm</span></div>\n    <a class=\"hg-stage__link\" data-hg-link href=\"/mousepad/\">Ver mouse pads</a>\n  </div>\n  <div class=\"hg-stage__ui\">\n    <div data-hg-dots role=\"group\" aria-label=\"Escolher destaque\"></div>\n    <button type=\"button\" class=\"hg-stage__toggle\" data-hg-toggle aria-pressed=\"false\" aria-label=\"Pausar animação\">\n      <svg viewBox=\"0 0 14 14\" aria-hidden=\"true\" data-hg-icon-pause><rect x=\"2\" y=\"1\" width=\"3.5\" height=\"12\" rx=\"1\" fill=\"currentColor\"/><rect x=\"8.5\" y=\"1\" width=\"3.5\" height=\"12\" rx=\"1\" fill=\"currentColor\"/></svg>\n      <svg viewBox=\"0 0 14 14\" aria-hidden=\"true\" data-hg-icon-play hidden><path d=\"M3 1.5v11l9-5.5z\" fill=\"currentColor\"/></svg>\n    </button>\n  </div>\n</div>\n<script>\n(function () {\n  var st = document.querySelector('[data-hg-stage]');\n  if (!st || st.dataset.ready) return; st.dataset.ready = '1';\n  var cenas = [].slice.call(st.querySelectorAll('.hg-scene'));\n  var dots = st.querySelector('[data-hg-dots]'), btn = st.querySelector('[data-hg-toggle]');\n  var tag = st.querySelector('[data-hg-tag]'), tit = st.querySelector('[data-hg-title]'), lnk = st.querySelector('[data-hg-link]');\n  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n  var atual = 0, pausado = reduz, timer = null;\n  cenas.forEach(function (c, i) {\n    var d = document.createElement('button');\n    d.type = 'button'; d.className = 'hg-stage__dot'; d.setAttribute('aria-label', (i + 1) + ': ' + c.dataset.title);\n    d.addEventListener('click', function () { ir(i); reiniciar(); });\n    dots.appendChild(d);\n  });\n  function ir(i) {\n    cenas[atual].classList.remove('is-active');\n    atual = (i + cenas.length) % cenas.length;\n    var c = cenas[atual]; c.classList.add('is-active');\n    tag.textContent = c.dataset.tag.replace('&gt;', '>'); tit.textContent = c.dataset.title;\n    lnk.href = c.dataset.href; lnk.textContent = c.dataset.cta;\n    [].forEach.call(dots.children, function (d, k) { d.setAttribute('aria-current', k === atual ? 'true' : 'false'); });\n    if (!reduz) { st.classList.add('is-glitching'); setTimeout(function () { st.classList.remove('is-glitching'); }, 450); }\n  }\n  function reiniciar() { clearInterval(timer); if (!pausado) timer = setInterval(function () { ir(atual + 1); }, 6000); }\n  btn.addEventListener('click', function () {\n    pausado = !pausado; btn.setAttribute('aria-pressed', pausado ? 'true' : 'false');\n    btn.setAttribute('aria-label', pausado ? 'Retomar animação' : 'Pausar animação');\n    btn.querySelector('[data-hg-icon-pause]').hidden = pausado; btn.querySelector('[data-hg-icon-play]').hidden = !pausado; reiniciar();\n  });\n  st.addEventListener('mouseenter', function () { clearInterval(timer); });\n  st.addEventListener('mouseleave', reiniciar);\n  st.addEventListener('focusin', function () { clearInterval(timer); });\n  document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(timer); else reiniciar(); });\n  if (reduz) { btn.setAttribute('aria-pressed', 'true'); btn.querySelector('[data-hg-icon-pause]').hidden = true; btn.querySelector('[data-hg-icon-play]').hidden = false; btn.setAttribute('aria-label', 'Retomar animação'); }\n  ir(0); reiniciar();\n})();\n</script>\n",
             "width": "fill"
           }
         }
       },
       "block_order": [
         "hero_text",
-        "hero_image"
+        "hero_stage"
       ]
     },
     "trust": {
@@ -456,11 +455,35 @@
         "types_title",
         "types_nav"
       ]
+    },
+    "campaign": {
+      "type": "custom",
+      "settings": {
+        "direction": "column",
+        "alignment": "start",
+        "section_width": "page",
+        "gap": 0,
+        "vertical_padding": 48,
+        "horizontal_padding": 32
+      },
+      "blocks": {
+        "campaign_code": {
+          "type": "code",
+          "settings": {
+            "code": "<section class=\"hg-campaign\" aria-labelledby=\"hg-camp-title\">\n  <div class=\"hg-campaign__inner\">\n    <div>\n      <p class=\"hg-eyebrow hg-eyebrow--dark\">&gt; campanha biglinux_</p>\n      <h2 id=\"hg-camp-title\" class=\"hg-campaign__title\">BigLinux faz parte do seu setup.</h2>\n      <p class=\"hg-campaign__lead\">Mouse pads, camisetas, copos, almofadas e adesivos da coleção oficial. Parte de cada compra apoia o projeto.</p>\n      <ul class=\"hg-campaign__facts\">\n        <li><strong>15% OFF</strong> na coleção BigLinux</li>\n        <li>Envio em até 4 dias úteis</li>\n      </ul>\n      <a class=\"hg-btn hg-btn--light\" href=\"/parceiros/big-linux4/\">Ver coleção BigLinux</a>\n    </div>\n    <div class=\"hg-campaign__grid\">\n      <a class=\"hg-tile\" href=\"/mousepad/big-linux/\"><img src=\"https://dcdn-us.mitiendanube.com/stores/004/667/366/products/prev-mouse-pad-90x40cm-c309db830179d041a917491444700173-640-0.webp\" alt=\"Mouse pad Big Linux 1 sobre a mesa com teclado e mouse\" loading=\"lazy\" width=\"640\" height=\"640\"><span>Mouse pads</span></a>\n      <a class=\"hg-tile\" href=\"/parceiros/big-linux4/\"><img src=\"https://dcdn-us.mitiendanube.com/stores/004/667/366/products/bigsimple2-70bfefbd2d4dec622217621784122986-640-0.webp\" alt=\"Camiseta Big Linux Big Simple 2\" loading=\"lazy\" width=\"640\" height=\"640\"><span>Camisetas</span></a>\n      <a class=\"hg-tile\" href=\"/copos-termicos/big-linux6/\"><img src=\"https://dcdn-us.mitiendanube.com/stores/004/667/366/products/mod-1-c7ec563efef18f9b7717502577045239-640-0.webp\" alt=\"Copo térmico Big Linux\" loading=\"lazy\" width=\"640\" height=\"640\"><span>Copos</span></a>\n      <a class=\"hg-tile\" href=\"/adesivos/dtf-uv/biglinux/\"><img src=\"https://dcdn-us.mitiendanube.com/stores/004/667/366/products/11fefba9-0192-48b5-b21c-03c17de1d084-92d85f61442045236517506837552987-640-0.webp\" alt=\"Cartela de adesivos Big Linux e KDE\" loading=\"lazy\" width=\"640\" height=\"640\"><span>Adesivos</span></a>\n    </div>\n  </div>\n</section>\n",
+            "width": "fill"
+          }
+        }
+      },
+      "block_order": [
+        "campaign_code"
+      ]
     }
   },
   "order": [
     "hero",
     "trust",
+    "campaign",
     "community",
     "franchises",
     "new_arrivals",
