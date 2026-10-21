@@ -11,43 +11,11 @@
 
   var doc = document, root = doc.documentElement, CHAVE = 'hg-theme';
 
-  /* ---------- Dados do menu (categorias reais da loja) ---------- */
-  var TIPOS = [
-    ['Mouse pads', '/mousepad/', 'pad', 'Speed, do 45×40 ao 120×40 cm'],
-    ['Camisetas', '/camisas/', 'shirt', 'Oversized e t-shirt'],
-    ['Quadros de acrílico', '/quadros-de-acrilico/', 'frame'],
-    ['Luminárias de acrílico', '/luminaria-acrilico/', 'lamp'],
-    ['Copos térmicos', '/copos-termicos/', 'cup'],
-    ['Almofadas', '/almofadas/', 'pillow'],
-    ['Adesivos', '/adesivos/', 'sticker']
-  ];
-  var UNIVERSOS = [
-    ['games', [
-      ['League of Legends', '/mousepad/league-of-legends/'], ['Valorant', '/mousepad/valorant/'],
-      ['World of Warcraft', '/mousepad/world-of-warcraft/'], ['CS:GO', '/mousepad/csgo/'],
-      ['GTA', '/mousepad/gta/'], ['Minecraft', '/mousepad/minecraft/'], ['Street Fighter', '/mousepad/street-fighter/']
-    ]],
-    ['animes', [
-      ['One Piece', '/mousepad/one-piece/'], ['Demon Slayer', '/mousepad/demon-slayer/'], ['Naruto', '/mousepad/naruto/'],
-      ['Dragon Ball', '/mousepad/dragon-ball/'], ['Dandadan', '/mousepad/dandandan/'], ['Spy x Family', '/mousepad/spy-x-family/'],
-      ['Solo Leveling', '/mousepad/solo-leveling/']
-    ]],
-    ['filmes & séries', [
-      ['Arcane', '/mousepad/arcane/'], ['Harry Potter', '/mousepad/harry-potter/'], ['Star Wars', '/mousepad/star-wars/'],
-      ['Coringa', '/mousepad/coringa-joker/'], ['Aranhaverso', '/mousepad/aranhaverso-miles-morales/'],
-      ['Disney', '/mousepad/disney/'], ['O Senhor dos Anéis', '/mousepad/senhor-dos-aneis/']
-    ]]
-  ];
-  var CAMISETAS = [['Oversized', '/camisas/oversized/'], ['T-shirt', '/camisas/t-shirt/'], ['Todas as camisetas', '/camisas/']];
-  var COMUNIDADE = [
-    ['Big Linux', '/parceiros/big-linux4/'], ['BIGCOMMUNITY', '/parceiros/bigcommunity/'],
-    ['Games no Linux', '/parceiros/games-no-linux/'], ['Bate-Papo Nerd', '/parceiros/bate-papo-nerd/']
-  ];
-  var CORES = [['Preto', '/cores/preto/', '#0E0E12'], ['Branco', '/cores/branco/', '#FFFFFF'], ['Azul', '/cores/azul/', '#3B6FD8'], ['Rosa', '/cores/rosa/', '#F0A7C1']];
-  var DESTAQUE = {
-    img: 'https://dcdn-us.mitiendanube.com/stores/004/667/366/products/prev-mouse-pad-90x40cm-c309db830179d041a917491444700173-480-0.webp',
-    alt: 'Mouse pad Big Linux 1 sobre a mesa', tag: '> campanha biglinux', titulo: '15% OFF na coleção BigLinux', href: '/parceiros/big-linux4/', cta: 'Ver coleção'
-  };
+  /* ---------- Dados do menu: componentes/dados.json (o build embute aqui) ---------- */
+  var D = /*@json dados.json*/ {};
+  var TIPOS = D.tipos, CAMISETAS = D.camisetas, CORES = D.cores, DESTAQUE = D.destaque;
+  var UNIVERSOS = D.universos.filter(function (u) { return u.id !== 'linux'; }).map(function (u) { return [u.rotulo, u.links.slice(0, 7)]; });
+  var COMUNIDADE = D.universos.filter(function (u) { return u.id === 'linux'; })[0].links;
 
   /* ---------- Ícones (um sprite só) ---------- */
   var ICONES = {
@@ -245,12 +213,91 @@
       a.rel = 'noopener noreferrer';
     });
   }
-  function corrigirHtml() { botoesAcessiveis(); linksExternos(); }
+  // Variações e "Limpar" do filtro de preço são <a> sem href: viram botões (teclado + rastreáveis pelo Google)
+  function ancorasBotao() {
+    [].forEach.call(doc.querySelectorAll('a.js-variant-button:not([role]), a.js-price-filter-empty:not([role])'), function (a) {
+      a.setAttribute('role', 'button');
+      a.setAttribute('tabindex', '0');
+    });
+    [].forEach.call(doc.querySelectorAll('a.js-variant-button[role="button"]'), function (a) {
+      a.setAttribute('aria-pressed', a.classList.contains('selected') ? 'true' : 'false');
+      if (a.classList.contains('btn-variant-no-stock')) a.setAttribute('aria-label', (a.textContent.trim() || a.title) + ' (sem estoque)');
+    });
+  }
+  // Nome acessível precisa conter o texto visível (WCAG 2.5.3)
+  function nomesAcessiveis() {
+    [].forEach.call(doc.querySelectorAll('.product-item-link[aria-label]'), function (a) { a.removeAttribute('aria-label'); });
+    [].forEach.call(doc.querySelectorAll('.js-quickshop-modal-open[aria-label]:not([data-hg-nome])'), function (s) {
+      var item = s.closest('.product-item'), nome = item && item.querySelector('.js-item-name');
+      s.setAttribute('aria-label', s.textContent.trim() + (nome ? ': ' + nome.textContent.trim() : ''));
+      s.setAttribute('data-hg-nome', '1');
+    });
+    // h1 do produto seguido de h3 na descrição: o leitor de tela recebe nível 2
+    [].forEach.call(doc.querySelectorAll('h3.product-description-heading:not([aria-level])'), function (h) { h.setAttribute('aria-level', '2'); });
+  }
+  // Busca do cabeçalho: o tema deixa aria-hidden="true" mesmo com o campo visível (foco em conteúdo oculto)
+  function buscaVisivel() {
+    [].forEach.call(doc.querySelectorAll('.js-search-expand-form'), function (f) {
+      var visivel = f.offsetParent !== null && getComputedStyle(f).visibility !== 'hidden';
+      if (visivel && f.hasAttribute('aria-hidden')) f.removeAttribute('aria-hidden');
+      else if (!visivel && f.getAttribute('aria-hidden') !== 'true') f.setAttribute('aria-hidden', 'true');
+      // o JS do tema recoloca o atributo depois de carregar: vigia e corrige
+      if (!f.hgVigiado) { f.hgVigiado = true; new MutationObserver(buscaVisivel).observe(f, { attributes: true, attributeFilter: ['aria-hidden', 'class', 'style'] }); }
+    });
+  }
+  doc.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && t.matches && t.matches('a[role="button"]:not([href])')) { e.preventDefault(); t.click(); }
+  });
+  doc.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.js-variant-button, .js-search-trigger')) setTimeout(function () { ancorasBotao(); buscaVisivel(); }, 60);
+  });
+  window.addEventListener('resize', buscaVisivel);
+
+  /* ---------- Barra de compra fixa no celular (página de produto) ---------- */
+  function barraCompra() {
+    if (!doc.body.classList.contains('template-product') || doc.querySelector('.hg-buybar')) return;
+    var botao = doc.querySelector('.js-product-form [data-store="product-buy-button"]');
+    var preco = doc.getElementById('price_display');
+    var nome = doc.querySelector('.js-product-name, h1');
+    if (!botao || !preco) return;
+    var barra = doc.createElement('div');
+    barra.className = 'hg-buybar';
+    barra.hidden = true;
+    barra.innerHTML = '<div class="hg-buybar__info"><span class="hg-buybar__nome"></span><span class="hg-buybar__preco"></span></div>' +
+      '<button type="button" class="hg-buybar__btn"></button>';
+    doc.body.appendChild(barra);
+    var bNome = barra.querySelector('.hg-buybar__nome'), bPreco = barra.querySelector('.hg-buybar__preco'), bBtn = barra.querySelector('button');
+    function sincronizar() {
+      bNome.textContent = nome ? nome.textContent.trim() : '';
+      bPreco.textContent = preco.textContent.trim();
+      bBtn.textContent = botao.value || 'Comprar';
+      bBtn.disabled = botao.disabled;
+    }
+    sincronizar();
+    new MutationObserver(sincronizar).observe(preco, { childList: true, characterData: true, subtree: true });
+    new MutationObserver(sincronizar).observe(botao, { attributes: true, attributeFilter: ['value', 'disabled', 'class'] });
+    // a barra aciona o botão real: mesma variação, mesmo carrinho, mesma notificação
+    bBtn.addEventListener('click', function () { if (!botao.disabled) botao.click(); });
+    // aparece quando o botão real já passou para cima da tela (rolagem passiva, uma leitura por quadro)
+    var celular = window.matchMedia('(max-width: 767px)'), pendente = false;
+    function avaliar() {
+      pendente = false;
+      var mostrar = celular.matches && botao.getBoundingClientRect().bottom < 0;
+      if (barra.hidden === mostrar) { barra.hidden = !mostrar; doc.body.classList.toggle('hg-buybar-on', mostrar); }
+    }
+    function agendar() { if (!pendente) { pendente = true; requestAnimationFrame(avaliar); } }
+    window.addEventListener('scroll', agendar, { passive: true });
+    window.addEventListener('resize', agendar);
+    avaliar();
+  }
+
+  function corrigirHtml() { botoesAcessiveis(); linksExternos(); ancorasBotao(); nomesAcessiveis(); buscaVisivel(); barraCompra(); }
   var agendado = false;
   new MutationObserver(function () {
     if (agendado) return;
     agendado = true;
-    requestAnimationFrame(function () { agendado = false; botoesAcessiveis(); });
+    requestAnimationFrame(function () { agendado = false; botoesAcessiveis(); ancorasBotao(); nomesAcessiveis(); });
   }).observe(doc.body, { childList: true, subtree: true });
   doc.addEventListener('DOMContentLoaded', corrigirHtml);
 

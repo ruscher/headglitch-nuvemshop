@@ -152,3 +152,47 @@
 .hg-chips .nav-item { flex: none; margin: 0; padding: 0; }
 .nav-categories-mobile.hg-chips .nav-list-link { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid #2E2E3A; border-radius: var(--hg-radius-pill); font-size: 13px; font-weight: 500; white-space: nowrap; text-transform: none; color: #E4E4EC; }
 .hg-chips .nav-list-link:active { background: #1B1B24; }
+
+/* ===== Barra de compra fixa (produto, celular) ===== */
+.hg-buybar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100; /* abaixo do aviso de cookies da plataforma (LGPD) */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  border-top: 1px solid var(--hg-line);
+  background: color-mix(in srgb, var(--hg-bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 -12px 30px -18px var(--hg-shadow-c);
+  animation: hg-sobe 0.22s var(--hg-ease);
+}
+.hg-buybar[hidden] { display: none; }
+@keyframes hg-sobe { from { transform: translateY(100%); } to { transform: none; } }
+.hg-buybar__info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.hg-buybar__nome { overflow: hidden; font-size: 12px; color: var(--hg-muted); white-space: nowrap; text-overflow: ellipsis; }
+.hg-buybar__preco { font: 700 18px/1.2 'Space Grotesk', sans-serif; color: var(--hg-text); }
+.hg-buybar__btn { flex: none; min-height: 48px; padding: 0 22px; border: 0; border-radius: var(--hg-radius-pill); background: var(--hg-cta-bg); color: var(--hg-cta-fg); font: 700 15px/1 'Space Grotesk', sans-serif; cursor: pointer; }
+.hg-buybar__btn:disabled { opacity: 0.55; cursor: not-allowed; }
+/* o botão do WhatsApp sobe para não ficar sob a barra */
+body.hg-buybar-on .btn-whatsapp { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; transition: bottom 0.2s; }
+@media (min-width: 768px) { .hg-buybar { display: none !important; } }
+
+/* ===== Rodapé: faixa técnica no topo ===== */
+.js-footer, footer.footer, .footer { position: relative; }
+footer::before {
+  content: '> headglitch.com.br  //  break the ordinary  //  own the glitch';
+  display: block;
+  padding: 10px max(16px, env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid #23232D;
+  font: 17px/1 'VT323', ui-monospace, monospace;
+  letter-spacing: 0.02em;
+  color: #8B8BA0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

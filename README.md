@@ -5,6 +5,8 @@ Tema, conteúdo, análises e manutenção da loja [headglitch.com.br](https://he
 ## O que o tema faz
 
 Tema **HeadGlitch Premium** (Ipanema seccionável, sem fork), publicado desde 20/10/2026.
+Direção atual: **BREAK THE ORDINARY. OWN THE GLITCH.** (ver [`docs/`](docs/), em especial
+[direção criativa](docs/02-DIRECAO-CRIATIVA.md) e [design system](docs/03-DESIGN-SYSTEM.md)).
 
 | Recurso | Onde está |
 |---|---|
@@ -13,7 +15,10 @@ Tema **HeadGlitch Premium** (Ipanema seccionável, sem fork), publicado desde 20
 | **Mega menu "Produtos"** (mouse pads por universo, camisetas, casa e setup, comunidade, cores, destaque) | [`componentes/nucleo.js`](componentes/nucleo.js), [`estilos/nucleo.css`](estilos/nucleo.css) |
 | **Menu do celular**: painel com atalhos grandes, acordeões e seletor de aparência; atalhos de categoria abaixo do cabeçalho | idem |
 | Cards de produto: foto em destaque (sem troca no hover), elevação, zoom sutil, linha índigo→coral, botão de compra | [`estilos/headglitch.css`](estilos/headglitch.css) |
-| Hero com palco de cenas de produtos reais | [`componentes/hero-palco.html`](componentes/hero-palco.html), [`estilos/hero.css`](estilos/hero.css) |
+| Hero editorial: slogan em Orbitron com o glitch do logo, H1 descritivo, palco de cenas como janela de terminal | [`componentes/hero-texto.html`](componentes/hero-texto.html), [`componentes/hero-palco.html`](componentes/hero-palco.html), [`estilos/hero.css`](estilos/hero.css) |
+| Fita, **Universos** (anime, games, filmes, Linux) e manifesto na home | [`componentes/fita.html`](componentes/fita.html), [`componentes/manifesto.html`](componentes/manifesto.html), [`estilos/home.css`](estilos/home.css); Universos é gerado de [`componentes/dados.json`](componentes/dados.json) |
+| Barra de compra fixa no celular (aciona o botão real) | [`componentes/nucleo.js`](componentes/nucleo.js) |
+| Correções de acessibilidade/SEO/CLS no HTML do tema (variações e "Limpar" como botões, nomes acessíveis, busca, filtros e navegação sem pulo) | [`componentes/nucleo.js`](componentes/nucleo.js), [`estilos/headglitch.css`](estilos/headglitch.css) |
 | Campanha BigLinux na home | [`componentes/campanha-biglinux.html`](componentes/campanha-biglinux.html), [`estilos/campanha.css`](estilos/campanha.css) |
 | Correções do HTML do tema: botão "Comprar" de produto com variação acessível pelo teclado, link "Não sei meu CEP" em https | [`componentes/nucleo.js`](componentes/nucleo.js) |
 
@@ -36,6 +41,8 @@ Sem JavaScript, a loja continua funcionando com o menu nativo da Nuvemshop, e o 
   - [`VALIDACAO.md`](analise/VALIDACAO.md)
   - [`AUDITORIA-CATALOGO.md`](analise/AUDITORIA-CATALOGO.md)
   - [`REFINAMENTO-UX.md`](analise/REFINAMENTO-UX.md)
+- [`docs/`](docs/): plano, auditoria, direção criativa, design system, arquitetura, testes e relatório final desta fase
+- [`marca/`](marca/): logo horizontal e ícone em traço branco (para o cabeçalho escuro) e favicons, gerados da arte oficial
 - [`scripts/`](scripts/): análise do catálogo exportado (`catalogo.py`, `cores.py`, `plano-*.py`). Em [`scripts/admin/`](scripts/admin/) ficam as automações do painel ([LEIA-ME](scripts/admin/LEIA-ME.md))
 - [`conteudo/`](conteudo/): textos publicados (política de trocas) e o roteiro do vídeo do hero
 - [`banners/`](banners/): banners da campanha BigLinux (desktop, celular e quadrado)
@@ -63,9 +70,10 @@ O núcleo fica no **início** das páginas, exceto em `category` e `search`, ond
 
 ### Dados do menu
 
-As categorias do mega menu e do menu do celular estão no começo de [`componentes/nucleo.js`](componentes/nucleo.js)
-(`TIPOS`, `UNIVERSOS`, `CAMISETAS`, `COMUNIDADE`, `CORES`, `DESTAQUE`). Para trocar uma franquia ou um destaque, edite ali,
-rode o script e teste. O teste funcional confere se todos os links respondem 200.
+As categorias do mega menu, do menu do celular e da seção Universos estão em [`componentes/dados.json`](componentes/dados.json)
+(tipos, universos com imagem e franquias, camisetas, cores, destaque). O build embute o JSON no `nucleo.js` e gera o HTML
+estático de Universos. Para trocar uma franquia ou um destaque, edite o JSON, rode o script e o teste funcional (ele confere
+se todos os links respondem 200).
 
 ## Temas da loja
 

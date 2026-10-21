@@ -7,6 +7,7 @@ arquivos exige fork do tema.
 
 Uso: python3 scripts/aplicar-tema.py   (depois: cd tema && nuvemshop theme check)
 """
+import html
 import json
 import re
 from pathlib import Path
@@ -103,35 +104,72 @@ def montar_componente(nome):
     html = (COMPONENTES / nome).read_text(encoding='utf-8')
     html = re.sub(r'/\*@css ([\w.-]+)\*/', lambda m: minificar((ESTILOS / m.group(1)).read_text(encoding='utf-8')), html)
     html = re.sub(r'/\*@js ([\w.-]+)\*/', lambda m: compactar_js((COMPONENTES / m.group(1)).read_text(encoding='utf-8')), html)
+    html = re.sub(r'/\*@json ([\w.-]+)\*/(?: \{\})?', lambda m: json.dumps(dados(m.group(1)), ensure_ascii=False, separators=(',', ':')), html)
     return html
+
+
+def dados(nome='dados.json'):
+    """Dados compartilhados entre componentes (chaves começando com _ são comentários)."""
+    d = json.loads((COMPONENTES / nome).read_text(encoding='utf-8'))
+    return {k: v for k, v in d.items() if not k.startswith('_')}
 
 
 def bloco_code(codigo):
     return {'type': 'code', 'settings': {'code': codigo, 'width': 'fill'}}
 
 
+def html_universos():
+    """Seção Universos gerada de componentes/dados.json (HTML estático: funciona sem JS e é indexável)."""
+    e = lambda t: html.escape(str(t), quote=True)
+    cards = []
+    for u in dados()['universos']:
+        chips = ''.join(f'<li><a href="{e(h)}">{e(n)}</a></li>' for n, h in u['links'])
+        cards.append(
+            f'<article class="hg-uni"><div class="hg-uni__img"><img src="{e(u["imagem"])}" alt="{e(u["alt"])}" width="640" height="480" loading="lazy" decoding="async">'
+            f'<span class="hg-uni__tag">&gt; {e(u["rotulo"])}</span></div>'
+            f'<div class="hg-uni__body"><h3 class="hg-uni__title">{e(u["titulo"])}</h3><ul class="hg-uni__chips">{chips}</ul>'
+            f'<a class="hg-uni__more" href="{e(u["mais"][1])}">{e(u["mais"][0])}</a></div></article>')
+    return ('<section class="hg-universos" id="universos" aria-labelledby="hg-universos-titulo">'
+            '<header class="hg-head"><p class="hg-eyebrow">&gt; /universos</p>'
+            '<h2 id="hg-universos-titulo" class="hg-section-title">Escolha seu universo</h2>'
+            '<p class="hg-head__sub">As franquias com mais produtos na loja, separadas por universo.</p></header>'
+            f'<div class="hg-universos__grid">{"".join(cards)}</div></section>')
+
+
+def secao_code(codigo, chave, largura='page', padding=48):
+    return {
+        'type': 'custom',
+        'settings': {'direction': 'column', 'alignment': 'start', 'section_width': largura, 'gap': 0,
+                     'vertical_padding': padding, 'horizontal_padding': 32 if largura == 'page' else 0},
+        'blocks': {chave: bloco_code(codigo)},
+        'block_order': [chave],
+    }
+
+
 def aplicar_componentes():
-    """Coloca os componentes HTML de componentes/ em blocos "code" da home (fonte da verdade: os .html)."""
+    """Monta a home: hero editorial, fita, universos, campanha e manifesto em blocos "code" (fonte: componentes/)."""
     home = json.loads(HOME.read_text(encoding='utf-8'))
     secoes = home['sections']
-    # Palco de cenas do hero, no lugar da imagem estática
-    texto = secoes['hero']['blocks']
-    texto.pop('hero_image', None)
-    texto['hero_stage'] = bloco_code(montar_componente('hero-palco.html'))
-    secoes['hero']['block_order'] = ['hero_text', 'hero_stage']
-    # Campanha BigLinux logo depois da faixa de vantagens
-    secoes['campaign'] = {
-        'type': 'custom',
-        'settings': {'direction': 'column', 'alignment': 'start', 'section_width': 'page', 'gap': 0,
-                     'vertical_padding': 48, 'horizontal_padding': 32},
-        'blocks': {'campaign_code': bloco_code(montar_componente('campanha-biglinux.html'))},
-        'block_order': ['campaign_code'],
+    # Hero: texto editorial + palco de cenas, lado a lado (empilha no celular)
+    hero = secoes['hero']
+    hero['blocks'] = {
+        'hero_text': bloco_code(montar_componente('hero-texto.html')),
+        'hero_stage': bloco_code(montar_componente('hero-palco.html')),
     }
-    ordem = [s for s in home['order'] if s != 'campaign']
-    ordem.insert(ordem.index('trust') + 1, 'campaign')
-    home['order'] = ordem
+    hero['block_order'] = ['hero_text', 'hero_stage']
+    secoes['fita'] = secao_code(montar_componente('fita.html'), 'fita_code', largura='full', padding=0)
+    secoes['universos'] = secao_code(html_universos(), 'universos_code', padding=72)
+    secoes['campaign'] = secao_code(montar_componente('campanha-biglinux.html'), 'campaign_code')
+    secoes['manifesto'] = secao_code(montar_componente('manifesto.html'), 'manifesto_code', padding=72)
+    # Faixa "Compre por produto": conteúdo alinhado às outras seções; o fundo de ponta a ponta vem do CSS
+    secoes['product_types']['settings']['section_width'] = 'page'
+    # "Franquias" nativa foi substituída por Universos
+    secoes.pop('franchises', None)
+    home['order'] = ['hg_core', 'hero', 'fita', 'trust', 'universos', 'community', 'campaign',
+                     'new_arrivals', 'product_types', 'manifesto']
+    assert set(home['order']) <= set(secoes), set(home['order']) - set(secoes)
     HOME.write_text(json.dumps(home, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(f'componentes aplicados em {HOME.relative_to(RAIZ)}: hero_stage, campaign')
+    print(f'home montada: {", ".join(home["order"])}')
 
 
 def aplicar_nucleo():
