@@ -112,3 +112,24 @@ Até lá, o HTML nativo do menu continua na página, o que também ajuda o Googl
 | Categoria | 888 → 860 ms | 760 → 720 ms | 146 → 140 ms |
 
 Desktop sem diferença. Funcional 42/42 com a mudança.
+
+## Resultado final ao vivo (21/10, depois dos PRs #16, #17 e #18)
+
+Lighthouse 12.6.1 na loja publicada. Celular: 7 rodadas; desktop: 3 rodadas. "Rápidas" = rodadas sem o travamento de 1ª
+pintura do ambiente local.
+
+| Página | CLS manhã → final | Perf (mediana) | Perf nas rápidas | LCP nas rápidas manhã → final | SEO | Acess. |
+|---|---|---|---|---|---|---|
+| Home (celular) | 0,018 → **0** | 67 → 52* | 75 (rodada anterior) | 3,6 → 3,5 s | 92 → **100** | 100 |
+| Categoria (celular) | **0,202 → 0** | 40 → 52 | 78 | — → 3,4 s | 92 | 100 |
+| Produto (celular) | 0,021 → **0** | 68 → 52* | 71 | 4,0–4,7 → **4,0 s** | 92 → **100** | 95 → **100** |
+| Home (desktop) | 0,062 → **0,012** | 97 → 96 | 96 | 1,0 → 1,4 s | 92 | 96 → **100** |
+| Categoria (desktop) | 0,083 → **0,027** | 86 → **88** | 88 | 2,3 → 2,3 s | 92 | 91 → **95** |
+| Produto (desktop) | 0,110 → **0,070** | 95 → **96** | 97 | 1,1 → 1,1 s | 92 | 92 → **100** |
+
+\* Na última rodada do celular, quase todas as rodadas caíram no modo lento do ambiente (home: 0 de 7 rápidas; categoria e
+produto: 1 de 7). Por isso a mediana não compara com a manhã. As rodadas rápidas e o CLS, que não dependem desse
+travamento, mostram o efeito real.
+
+O LCP da home no desktop subiu (1,0 → 1,4 s): a fonte Orbitron do slogan e as imagens dos Universos entram na primeira
+dobra. Continua bem abaixo da meta de 2,5 s.

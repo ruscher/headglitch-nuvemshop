@@ -52,7 +52,10 @@
 - **Logo e favicon:** trocados no painel.
 - **Filtros de cor e tamanho:** corrigidos na origem.
 - **Lighthouse ao vivo:** ver [08-PERFORMANCE.md](08-PERFORMANCE.md).
-- **Núcleo sob demanda:** correção de desempenho do produto, em PR próprio.
+- **Núcleo sob demanda (PR #17) e reserva do espaço do logo (PR #18):** publicados.
+- **CLS ao vivo:** zerado no celular nas 3 páginas (a categoria vinha de 0,202) e reduzido no desktop.
+- **SEO e acessibilidade:** SEO 100 em home e produto; acessibilidade 100 no celular.
+- Ver [08-PERFORMANCE.md](08-PERFORMANCE.md#resultado-final-ao-vivo-2110-depois-dos-prs-16-17-e-18).
 
 ## Pendências
 
