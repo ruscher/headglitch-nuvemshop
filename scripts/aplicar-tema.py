@@ -8,6 +8,7 @@ arquivos exige fork do tema.
 Uso: python3 scripts/aplicar-tema.py   (depois: cd tema && nuvemshop theme check)
 """
 import json
+import re
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -69,6 +70,19 @@ AJUSTES = {
 }
 
 
+LIMITE_CSS = 15000  # limite do campo custom_css na Nuvemshop
+
+
+def minificar(css):
+    """Remove comentários e espaços supérfluos (o CSS-fonte continua legível em estilos/)."""
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    css = re.sub(r'\s+', ' ', css)
+    css = re.sub(r'\s*([{};,])\s*', r'\1', css)
+    css = re.sub(r':\s+', ':', css)
+    css = css.replace(';}', '}')
+    return css.strip()
+
+
 HOME = RAIZ / 'tema' / 'templates' / 'pages' / 'home.json'
 COMPONENTES = RAIZ / 'componentes'
 
@@ -102,7 +116,9 @@ def main():
     dados = json.loads(DADOS.read_text(encoding='utf-8'))
     ajustes = dados['settings']
     ajustes.update(AJUSTES)
-    ajustes['css_code'] = CSS.read_text(encoding='utf-8')
+    ajustes['css_code'] = minificar(CSS.read_text(encoding='utf-8'))
+    if len(ajustes['css_code']) > LIMITE_CSS:
+        raise SystemExit(f'css_code com {len(ajustes["css_code"])} caracteres: passa do limite de {LIMITE_CSS}')
     DADOS.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'{len(AJUSTES)} ajustes + css_code ({len(ajustes["css_code"])} caracteres) aplicados em {DADOS.relative_to(RAIZ)}')
     aplicar_componentes()
