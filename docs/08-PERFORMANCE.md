@@ -76,4 +76,39 @@ Sem bibliotecas, sem frameworks e sem requisições a domínios novos (só `font
 - **LCP da categoria no Lighthouse celular (9,6 s):** a primeira foto da grade já tem `fetchpriority="high"`, mas aparece com
   efeito de fade controlado pelo JS do tema (lazysizes). Mexer nisso exige fork.
 
-Depois da publicação, rodar `ROTULO=publicado-next RODADAS=3 npm run lighthouse` para a comparação real.
+## Lighthouse ao vivo depois da publicação (21/10, 7 rodadas, celular)
+
+**Atenção à metodologia:**
+- o Lighthouse local tem rodadas "lentas": a primeira pintura fica presa em ~1,3 s, depois do evento `load`, e o LCP simulado
+  pula para 9–11 s;
+- isso acontece **antes e depois** (a categoria "antes" tinha 2 de 3 rodadas lentas);
+- por isso o script agora separa as rodadas rápidas (`rapidas`, `lcpRapidas`).
+
+| Página | Perf antes → depois (mediana) | Perf nas rodadas rápidas | CLS antes → depois | TBT antes → depois | SEO | Acess. |
+|---|---|---|---|---|---|---|
+| Home | 67 → **72** | 75 | 0,018 → 0,031 | 857 → **503 ms** | 92 → **100** | 100 |
+| Categoria | 40 → **52** | 82 | **0,202 → 0,038** | 714 → 675 ms | 92 | 100 |
+| Produto | 68 → 63 | 64 | 0,021 → 0,022 | 541 → 520 ms | 92 → **100** | 95 → **100** |
+
+No desktop: home 97 → 98, categoria 86, produto 95 → 96. Acessibilidade 100 em home e produto, 95 na categoria.
+
+## Correção pós-publicação: núcleo sob demanda
+
+O produto no celular piorou (LCP das rodadas rápidas de ~4,0–4,7 s para ~4,1–5,2 s). A fase que cresceu foi o
+"render delay": o núcleo montava o mega menu e o painel do celular durante a leitura da página e observava todo o DOM.
+
+Correção:
+- o mega menu é montado na 1ª passagem ou foco em "Produtos";
+- o painel do celular é montado quando o menu abre;
+- o observador fica só nas grades de produto e na compra rápida.
+
+Até lá, o HTML nativo do menu continua na página, o que também ajuda o Google. Medido na prévia contra a versão publicada
+(celular 4G lento, CPU 4×):
+
+| Página | LCP | FCP | TBT |
+|---|---|---|---|
+| Produto | 3108 → **2508 ms** | 1252 → **640 ms** | 152 → 156 ms |
+| Home | 836 → **752 ms** | 680 → 656 ms | 184 → **158 ms** |
+| Categoria | 888 → 860 ms | 760 → 720 ms | 146 → 140 ms |
+
+Desktop sem diferença. Funcional 42/42 com a mudança.

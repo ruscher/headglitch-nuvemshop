@@ -48,10 +48,8 @@ function cortar(html, chave) {
 function inserirAntes(html, chave, trecho) { const i = html.indexOf(`<section id="ns-section-${chave}"`); return i < 0 ? html : html.slice(0, i) + trecho + html.slice(i); }
 function montarHome(html, home) {
   const S = home.sections;
-  let x;
-  [html] = cortar(html, 'franchises');
-  [html, x] = cortar(html, 'campaign');
-  [html, x] = cortar(html, 'hero');
+  // tira as versões publicadas (antigas ou já novas) antes de inserir as do repositório
+  for (const k of ['franchises', 'campaign', 'hero', 'fita', 'universos', 'manifesto']) [html] = cortar(html, k);
   html = inserirAntes(html, 'trust', secao('hero', S.hero) + secao('fita', S.fita));
   html = inserirAntes(html, 'community', secao('universos', S.universos));
   html = inserirAntes(html, 'new_arrivals', secao('campaign', S.campaign));

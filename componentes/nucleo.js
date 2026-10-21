@@ -127,12 +127,15 @@
     var cont = item.querySelector('.desktop-dropdown-container');
     if (!cont) return;
     item.classList.add('hg-has-mega');
-    cont.innerHTML = htmlMega();
+    // o painel só é montado na 1ª abertura: até lá fica o HTML nativo (menos trabalho no carregamento)
+    var montado = false;
+    function preparar() { if (!montado) { montado = true; cont.innerHTML = htmlMega(); } }
     var link = item.querySelector(':scope > a');
     link.setAttribute('aria-haspopup', 'true');
     link.setAttribute('aria-expanded', 'false');
     var carregou = false;
     function estado(aberto) {
+      if (aberto) preparar();
       link.setAttribute('aria-expanded', aberto ? 'true' : 'false');
       if (aberto && !carregou) {
         carregou = true;
@@ -140,6 +143,7 @@
       }
     }
     item.addEventListener('mouseenter', function () { item.classList.remove('hg-closed'); estado(true); });
+    item.addEventListener('pointerenter', preparar);
     item.addEventListener('mouseleave', function () { item.classList.remove('hg-closed', 'hg-open'); estado(false); });
     item.addEventListener('focusin', function () { if (!item.classList.contains('hg-closed')) estado(true); });
     item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) { item.classList.remove('hg-closed', 'hg-open'); estado(false); } });
@@ -177,9 +181,14 @@
     if (!ham) return false;
     var botao = [].filter.call(ham.querySelectorAll('.nav-list > .item-with-subitems > button'), function (b) { return /^\s*Produtos\s*$/i.test(b.textContent); })[0];
     var corpo = botao && botao.parentNode.querySelector('.nav-hamburger-body');
-    if (corpo && !corpo.querySelector('.hg-mnav')) corpo.innerHTML = htmlPainel();
     var base = ham.querySelector(':scope > .modal-body');
-    if (base && !base.querySelector('.hg-appearance')) base.insertAdjacentHTML('beforeend', '<div class="hg-mnav__appearance">' + grupoTema('-m') + '</div>');
+    // monta o painel e a aparência quando o menu é aberto (o modal começa oculto)
+    function construir() {
+      if (corpo && !corpo.querySelector('.hg-mnav')) corpo.innerHTML = htmlPainel();
+      if (base && !base.querySelector('.hg-appearance')) { base.insertAdjacentHTML('beforeend', '<div class="hg-mnav__appearance">' + grupoTema('-m') + '</div>'); aplicarTema(lerTema()); }
+    }
+    doc.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-target="#nav-hamburger"]')) construir(); }, true);
+    if (ham.classList.contains('modal-show')) construir();
     return true;
   }
   function montarAtalhos() {
@@ -293,13 +302,16 @@
   }
 
   function corrigirHtml() { botoesAcessiveis(); linksExternos(); ancorasBotao(); nomesAcessiveis(); buscaVisivel(); barraCompra(); }
-  var agendado = false;
-  new MutationObserver(function () {
+  // itens que chegam depois (rolagem infinita, compra rápida): observa só esses contêineres
+  var agendado = false, obs = new MutationObserver(function () {
     if (agendado) return;
     agendado = true;
     requestAnimationFrame(function () { agendado = false; botoesAcessiveis(); ancorasBotao(); nomesAcessiveis(); });
-  }).observe(doc.body, { childList: true, subtree: true });
-  doc.addEventListener('DOMContentLoaded', corrigirHtml);
+  });
+  doc.addEventListener('DOMContentLoaded', function () {
+    corrigirHtml();
+    [].forEach.call(doc.querySelectorAll('.js-product-table, #quickshop-modal'), function (el) { obs.observe(el, { childList: true, subtree: true }); });
+  });
 
   function montar() {
     montarSeletorDesktop();

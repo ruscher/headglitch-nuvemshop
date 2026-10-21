@@ -157,3 +157,23 @@ As **categorias de cor** foram criadas e os 5 produtos que tinham ficado de fora
 
 Pendência de dados (não alterada, mexe em variação): "Cor" usada como tamanho em 3 mouse pads CSGO e valores duplicados
 de tamanho ("45x40" e "45x40cm"), que dividem o filtro.
+
+## 8. Filtros de cor e tamanho (21/10/2026, autorizados)
+
+| Ação | Resultado verificado |
+|---|---|
+| Filtro **Cor** mostrava tamanhos | 3 mouse pads CSGO (Logo 1, Mapas 1, Imperatriz Empress 2) tinham a propriedade "Cor" com 60x40…90x40. O painel não troca o tipo da propriedade, então as 12 variações foram **recriadas como "Tamanho"** (60x40cm…90x40cm), com preço, SKU, estoque, código de barras, peso, medidas, visibilidade e imagem de cada variação iguais aos de antes (backup lido no painel, conferência antes de salvar e na loja depois). **Os IDs das variações mudaram**: mapa antigo → novo em [`catalogo/csgo-mapa-ids-variacoes.tsv`](catalogo/csgo-mapa-ids-variacoes.tsv), para revincular no Bling/UpSeller/HubNoov. Filtro Cor na loja: só **Azul** e **Preto** |
+| Filtro **Tamanho** com grafias separadas ("70x30" e "70x30cm") | **94 produtos** padronizados editando só o texto do valor (lista em [`catalogo/tamanhos-padronizados.tsv`](catalogo/tamanhos-padronizados.tsv)); cada um conferido na loja com os mesmos IDs, SKU e estoque. Maiúsculas não separam o filtro (a loja ignora). 1 produto mantido (Jujutsu Kaisen Gojo e Sukuna 1: "45X40cm" e "45X40" são duas estampas no mesmo tamanho) |
+| BigCommunity | 6 categorias renomeadas para **BIGCOMMUNITY** |
+
+### Achados que dependem de decisão
+
+1. **Códigos de barras corrompidos:**
+   - **2.809 das 3.290 variações com código de barras (702 produtos)** estão gravadas como `7,90E+12`;
+   - é a notação científica de uma planilha numa importação antiga, e o EAN real se perdeu;
+   - para marketplaces é um GTIN inválido;
+   - só dá para corrigir com os códigos originais (Bling/ERP ou o arquivo de origem); nada foi alterado.
+2. **Nomes de propriedade diferentes criam filtros separados:**
+   - "Tamanhos" (151 produtos), "CS GO" (5), "Mousepad gamer"/"Mousepad Gamer" (2) e "Tamanha" (1) são tamanhos fora do filtro "Tamanho";
+   - corrigir exige recriar as variações (novos IDs) como foi feito nos CSGO.
+   - "Medida" (23 quadros) e "FRASE" (1 luminária) são propriedades legítimas.
